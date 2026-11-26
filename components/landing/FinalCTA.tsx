@@ -20,18 +20,9 @@ export default function FinalCTA() {
         }}
       />
 
-      {/* Badge */}
-      <div className="relative inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--line-default)] bg-[var(--fill-subtle)] text-[var(--text-muted)] text-[11px] font-medium tracking-[0.15em] uppercase mb-10">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-60" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--success)]" />
-        </span>
-        Ready to launch faster?
-      </div>
-
       {/* Title */}
       <h2
-        className="font-display font-black text-[var(--text-primary)] text-center w-full max-w-[900px] mb-6"
+        className="font-display font-bold text-[var(--text-primary)] text-center w-full max-w-[900px] mb-6"
         style={{
           fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
           letterSpacing: "-0.035em",
@@ -62,8 +53,8 @@ export default function FinalCTA() {
                      bg-[var(--accent)] hover:bg-[var(--accent-hover)]
                     
                     
-                     transition-all duration-200
-                     hover:scale-[1.02] active:scale-[0.98]"
+                     transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200
+                     active:scale-[0.98]"
         >
           Start free, no card needed
           <svg
@@ -87,8 +78,8 @@ export default function FinalCTA() {
           className="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-xl
                      border border-[var(--line-default)] text-[var(--text-muted)]
                      hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]
-                     transition-all duration-200 font-sans text-[12px] tracking-[1px]
-                     hover:scale-[1.02] active:scale-[0.98]"
+                     transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200 font-sans text-[12px] tracking-[1px]
+                     active:scale-[0.98]"
         >
           View on GitHub
         </a>

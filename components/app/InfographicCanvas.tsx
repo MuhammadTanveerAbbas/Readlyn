@@ -424,7 +424,7 @@ const InfographicCanvas = forwardRef<CanvasRef, InfographicCanvasProps>(
               <div className="h-3 w-full rounded bg-gradient-to-r from-[var(--fill-strong)] via-[var(--line-default)] to-[var(--fill-strong)] [background-size:200%_100%] animate-[shimmer_1.3s_linear_infinite]" />
               <div className="w-56 h-2 bg-[var(--line-default)] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[var(--accent)] transition-all duration-200"
+                  className="h-full bg-[var(--accent)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200"
                   style={{
                     width: `${loadingProgress.total > 0 ? (loadingProgress.current / loadingProgress.total) * 100 : 0}%`,
                   }}

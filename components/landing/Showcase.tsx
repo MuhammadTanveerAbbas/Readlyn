@@ -132,7 +132,7 @@ function ComparePreview({ accent }: { accent: string }) {
       <div className="flex items-center gap-3">
         <div className="flex-1 flex flex-col gap-2">
           <div className="h-7 rounded-md flex items-center px-2.5" style={{ backgroundColor: `${accent}15`, border: `1px solid ${accent}35` }}>
-            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent }}>BEFORE</span>
+            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent }}>Before</span>
           </div>
           {[80, 65, 72].map((w, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -141,10 +141,10 @@ function ComparePreview({ accent }: { accent: string }) {
             </div>
           ))}
         </div>
-        <span className="font-sans text-[8px] text-[var(--text-faint)]">VS</span>
+        <span className="font-sans text-[8px] text-[var(--text-faint)]">vs</span>
         <div className="flex-1 flex flex-col gap-2">
           <div className="h-7 rounded-md flex items-center px-2.5" style={{ backgroundColor: accent }}>
-            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent === "var(--accent)" ? "var(--accent-ink)" : "#ffffff" }}>AFTER</span>
+            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent === "var(--accent)" ? "var(--accent-ink)" : "#ffffff" }}>After</span>
           </div>
           {[88, 74, 60].map((w, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -182,7 +182,7 @@ export default function Showcase() {
       <div className="flex flex-col gap-10 px-6 md:px-[120px] mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="flex flex-col gap-3">
-            <span className="font-sans text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300" style={{ color: slide.accent }}>
+            <span className="font-sans text-[11px] font-semibold transition-colors duration-300" style={{ color: slide.accent }}>
                 What you can build
               </span>
             <h2
@@ -211,7 +211,7 @@ export default function Showcase() {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className="group relative flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full border font-sans text-[12px] font-medium tracking-[0.2px] transition-all duration-300 cursor-pointer"
+                className="group relative flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full border font-sans text-[12px] font-medium tracking-[0.2px] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300 cursor-pointer"
                 style={{
                   backgroundColor: isActive ? `${s.accentHex}12` : "rgba(16,17,19,0.03)",
                   borderColor: isActive ? `${s.accentHex}40` : "rgba(16,17,19,0.08)",
@@ -221,7 +221,7 @@ export default function Showcase() {
               >
                 {/* icon pill */}
                 <span
-                  className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 transition-all duration-300"
+                  className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
                   style={{
                     backgroundColor: isActive ? `${s.accentHex}20` : "rgba(16,17,19,0.05)",
                     color: isActive ? s.accentHex : "rgba(16,17,19,0.3)",
@@ -239,7 +239,7 @@ export default function Showcase() {
       {/* Main card */}
       <div className="px-6 md:px-[120px]">
         <div
-          className="relative w-full rounded-3xl overflow-hidden transition-all duration-500"
+          className="relative w-full rounded-3xl overflow-hidden transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
           style={{ border: `1px solid ${slide.border}`, backgroundColor: slide.bg }}
         >
           {/* Top accent line */}
@@ -255,7 +255,7 @@ export default function Showcase() {
                   style={{ backgroundColor: `${slide.accent}12`, border: `1px solid ${slide.accent}22` }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: slide.accent }} />
-                  <span className="font-sans text-[9px] font-bold tracking-[0.18em] uppercase" style={{ color: slide.accent }}>
+                  <span className="font-sans text-[9px] font-bold" style={{ color: slide.accent }}>
                     {slide.tag}
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export default function Showcase() {
                   <button
                     key={i}
                     onClick={() => setActive(i)}
-                    className="h-[3px] rounded-full transition-all duration-300"
+                    className="h-[3px] rounded-full transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
                     style={{
                       width: i === active ? 24 : 6,
                       backgroundColor: i === active ? slide.accent : "var(--surface-overlay)",
@@ -307,11 +307,8 @@ export default function Showcase() {
                 className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
                 style={{ backgroundColor: "var(--surface-base)", border: "1px solid var(--line-default)" }}
               >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style={{ backgroundColor: slide.accent }} />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5" style={{ backgroundColor: slide.accent }} />
-                </span>
-                <span className="font-sans text-[9px] tracking-[0.15em] text-[var(--text-body)]">CANVAS PREVIEW</span>
+                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: slide.accent }} />
+                <span className="font-sans text-[9px] tracking-[0.15em] text-[var(--text-body)]">Canvas preview</span>
               </div>
               <PreviewComponent accent={slide.accent} />
             </div>

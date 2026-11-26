@@ -17,7 +17,7 @@ export default function GlobalError({
   return (
     <div className="min-h-screen bg-[var(--surface-sunken)] flex items-center justify-center">
       <div className="flex flex-col items-center gap-6 max-w-md text-center px-6">
-        <p className="font-sans text-[11px] text-[var(--danger)] tracking-[2px] uppercase">
+        <p className="font-sans text-[11px] text-[var(--danger)]">
           500
         </p>
         <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
@@ -29,13 +29,13 @@ export default function GlobalError({
         <div className="flex gap-3">
           <button
             onClick={reset}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-primary)] text-sm font-semibold transition-all"
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-primary)] text-sm font-semibold transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="px-4 py-2 rounded-lg border border-[var(--line-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] text-sm transition-all"
+            className="px-4 py-2 rounded-lg border border-[var(--line-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] text-sm transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Go home
           </Link>

@@ -66,7 +66,7 @@ export default function KeyboardShortcutsModal({ open, onClose }: KeyboardShortc
         <div className="border-t border-[var(--line-default)] pt-4 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-all"
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Got it
           </button>

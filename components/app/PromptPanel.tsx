@@ -96,7 +96,7 @@ export default function PromptPanel({
           <div className="w-5 h-5 rounded-md bg-[var(--accent)]/15 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-[var(--accent-text)]" />
           </div>
-          <span className="text-[11px] font-semibold text-[var(--text-primary)] uppercase tracking-wider">AI Generate</span>
+          <span className="text-[11px] font-semibold text-[var(--text-primary)]">AI generate</span>
         </div>
 
         <div className="relative">
@@ -108,7 +108,7 @@ export default function PromptPanel({
             onKeyDown={handleKeyDown}
             placeholder="Describe your infographic topic..."
             rows={3}
-            className="w-full px-3 py-2.5 pr-8 text-[12px] bg-[var(--surface-raised)] border border-[var(--line-default)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-faint)] resize-none focus:outline-none focus:border-[var(--accent)]/60 focus:ring-1 focus:ring-[var(--accent)]/20 transition-all font-sans leading-relaxed"
+            className="w-full px-3 py-2.5 pr-8 text-[12px] bg-[var(--surface-raised)] border border-[var(--line-default)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-faint)] resize-none focus:outline-none focus:border-[var(--accent)]/60 focus:ring-1 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] font-sans leading-relaxed"
           />
           {prompt.length > 0 && (
             <button
@@ -129,7 +129,7 @@ export default function PromptPanel({
         <button
           onClick={handleGenerate}
           disabled={isGenerating || !prompt.trim()}
-          className="w-full h-8 flex items-center justify-center gap-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-primary)] text-[12px] font-bold rounded-lg transition-all duration-150 active:scale-[0.98] mt-2"
+          className="w-full h-8 flex items-center justify-center gap-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-primary)] text-[12px] font-bold rounded-lg transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-150 active:scale-[0.98] mt-2"
         >
           {isGenerating ? (
             <>
@@ -147,14 +147,14 @@ export default function PromptPanel({
 
       <div className="px-3 py-3 space-y-3 border-b border-[var(--line-subtle)] overflow-y-auto">
         <div className="space-y-1.5">
-          <div className="text-[10px] font-medium uppercase tracking-[0.6px] text-[var(--text-faint)]">Theme</div>
+          <div className="text-[10px] font-medium text-[var(--text-faint)]">Theme</div>
           <div className="flex gap-2">
             {(Object.keys(THEME_COLORS) as ThemePalette[]).map((t) => (
               <button
                 key={t}
                 onClick={() => setTheme(t)}
                 title={THEME_LABELS[t]}
-                className={`w-6 h-6 rounded-full border-2 transition-all hover:scale-110 ${
+                className={`w-6 h-6 rounded-full border-2 transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                   theme === t
                     ? "border-[var(--line-strong)] scale-110 ring-1 ring-offset-1 ring-offset-[var(--surface-base)] ring-[var(--line-strong)]"
                     : "border-[var(--line-default)] hover:border-[var(--line-strong)]"
@@ -166,11 +166,11 @@ export default function PromptPanel({
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-[10px] font-medium uppercase tracking-[0.6px] text-[var(--text-faint)]">Canvas Size</div>
+          <div className="text-[10px] font-medium text-[var(--text-faint)]">Canvas Size</div>
           <select
             value={size}
             onChange={(e) => setSize(e.target.value as CanvasSize)}
-            className="w-full h-7 px-2 text-[11px] rounded-md outline-none cursor-pointer bg-[var(--surface-raised)] border border-[var(--line-default)] text-[var(--text-secondary)] hover:border-[var(--line-strong)] focus:border-[var(--accent)]/60 transition-all"
+            className="w-full h-7 px-2 text-[11px] rounded-md outline-none cursor-pointer bg-[var(--surface-raised)] border border-[var(--line-default)] text-[var(--text-secondary)] hover:border-[var(--line-strong)] focus:border-[var(--accent)]/60 transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             {(Object.entries(CANVAS_SIZES) as [CanvasSize, { label: string }][]).map(([key, { label }]) => (
               <option key={key} value={key}>{label}</option>
@@ -179,13 +179,13 @@ export default function PromptPanel({
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-[10px] font-medium uppercase tracking-[0.6px] text-[var(--text-faint)]">Layout</div>
+          <div className="text-[10px] font-medium text-[var(--text-faint)]">Layout</div>
           <div className="grid grid-cols-3 gap-1">
             {LAYOUT_STYLES.map((s) => (
               <button
                 key={s.id}
                 onClick={() => setStyle(s.id as LayoutStyle)}
-                className={`px-1 py-1.5 text-[10px] font-medium rounded-md border transition-all duration-100 text-center ${
+                className={`px-1 py-1.5 text-[10px] font-medium rounded-md border transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-100 text-center ${
                   style === s.id
                     ? "bg-[var(--accent)]/15 border-[var(--accent)]/50 text-[var(--accent-text)]"
                     : "border-[var(--line-subtle)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] hover:border-[var(--line-default)] hover:bg-[var(--fill-subtle)]"
@@ -201,7 +201,7 @@ export default function PromptPanel({
       <div className="px-3 py-3">
         <div className="flex items-center gap-2 mb-2">
           <Plus className="w-3 h-3 text-[var(--text-faint)]" />
-          <div className="text-[10px] font-medium uppercase tracking-[0.6px] text-[var(--text-faint)]">Add Element</div>
+          <div className="text-[10px] font-medium text-[var(--text-faint)]">Add Element</div>
         </div>
         <div className="grid grid-cols-3 gap-1">
           {ELEMENTS.map((el) => (
@@ -210,7 +210,7 @@ export default function PromptPanel({
               onClick={() =>
                 onAddElement(el.id as "heading" | "text" | "rect" | "circle" | "stat" | "line")
               }
-              className="h-8 flex flex-col items-center justify-center gap-0.5 rounded-md text-[9px] font-medium transition-all duration-100 active:scale-95 bg-[var(--fill-subtle)] border border-[var(--line-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]/90 hover:border-[var(--line-strong)] hover:bg-[var(--fill-default)]"
+              className="h-8 flex flex-col items-center justify-center gap-0.5 rounded-md text-[9px] font-medium transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-100 active:scale-95 bg-[var(--fill-subtle)] border border-[var(--line-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]/90 hover:border-[var(--line-strong)] hover:bg-[var(--fill-default)]"
             >
               <el.Icon className="w-3 h-3" />
               <span>{el.label}</span>

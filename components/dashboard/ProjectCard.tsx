@@ -370,7 +370,7 @@ export default function ProjectCard({
               className="h-2 w-2 rounded-full"
               style={{ background: themeColor }}
             />
-            <span className="text-[10px] font-medium text-[var(--text-secondary)] uppercase tracking-wider">
+            <span className="text-[10px] font-medium text-[var(--text-secondary)]">
               {theme}
             </span>
           </div>
@@ -388,7 +388,7 @@ export default function ProjectCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <ArchetypeIcon className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-              <span className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wide">
+              <span className="text-[11px] font-medium text-[var(--text-muted)]">
                 {archetype}
               </span>
             </div>

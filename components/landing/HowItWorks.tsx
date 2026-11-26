@@ -39,7 +39,7 @@ export default function HowItWorks() {
       className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)] tracking-[0.2em] uppercase">
+        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
             How it works
           </span>
         <h2
@@ -63,7 +63,7 @@ export default function HowItWorks() {
           <div
             key={i}
             className={`group relative flex flex-col gap-6 p-8 w-full md:flex-1 rounded-2xl overflow-hidden
-                        border transition-all duration-500 hover:-translate-y-1
+                        border transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500
                         ${
                           step.featured
                             ? "border-[var(--orange)]/25 bg-[var(--surface-base)] shadow-[0_20px_60px_rgba(17,17,19,0.10)]"
@@ -72,7 +72,7 @@ export default function HowItWorks() {
           >
             <div className="flex items-center gap-3">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold font-sans z-10 transition-all duration-300 group-hover:scale-110"
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold font-sans z-10 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300 "
                 style={{
                   border: `1px solid ${step.color}30`,
                   backgroundColor: `${step.color}12`,
@@ -82,7 +82,7 @@ export default function HowItWorks() {
                 {step.number}
               </div>
               <span
-                className="font-sans text-[10px] tracking-[0.15em] uppercase"
+                className="font-sans text-[10px]"
                 style={{ color: `${step.color}80` }}
               >
                 {step.detail}

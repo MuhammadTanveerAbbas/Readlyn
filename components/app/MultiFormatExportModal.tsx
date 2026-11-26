@@ -61,7 +61,7 @@ export default function MultiFormatExportModal({
               });
               onClose();
             }}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] disabled:opacity-50 hover:bg-[var(--accent-hover)] transition-all"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] disabled:opacity-50 hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Export All Selected
           </button>

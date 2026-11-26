@@ -32,7 +32,7 @@ export default function AuthInput({ label, error, type, ...props }: AuthInputPro
 
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+      <span className="font-sans text-xs font-semibold text-[var(--text-muted)]">
         {label}
       </span>
       <div className="relative">

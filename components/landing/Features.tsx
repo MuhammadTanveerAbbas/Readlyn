@@ -239,7 +239,7 @@ function KeyBadge({ label, color }: { label: string; color: string }) {
 function TagPill({ label, color }: { label: string; color: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-0.75 rounded-md font-sans text-[9px] font-semibold tracking-widest uppercase"
+      className="inline-flex items-center gap-1.5 px-2.5 py-0.75 rounded-md font-sans text-[9px] font-semibold"
       style={{
         backgroundColor: `${color}12`,
         border: `1px solid ${color}28`,
@@ -265,7 +265,7 @@ export default function Features() {
     >
       {/* heading */}
       <div className="flex flex-col gap-4 max-w-150">
-        <span className="font-sans text-[11px] font-semibold text-(--accent-text) tracking-[0.2em] uppercase">
+        <span className="font-sans text-[11px] font-semibold text-(--accent-text)">
           Features
         </span>
         <h2

@@ -170,16 +170,16 @@ export default function SettingsPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-[var(--line-subtle)] bg-[var(--surface-raised)] p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Email</p>
+                  <p className="text-[11px] text-[var(--text-faint)]">Email</p>
                   <p className="mt-1 text-sm text-[var(--text-primary)]">{account?.email}</p>
                 </div>
                 <div className="rounded-lg border border-[var(--line-subtle)] bg-[var(--surface-raised)] p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Member Since</p>
+                  <p className="text-[11px] text-[var(--text-faint)]">Member since</p>
                   <p className="mt-1 text-sm text-[var(--text-primary)]">{account?.createdAt}</p>
                 </div>
               </div>
               <div className="mt-3 rounded-lg border border-[var(--line-subtle)] bg-[var(--surface-raised)] p-3">
-                <p className="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">User ID</p>
+                <p className="text-[11px] text-[var(--text-faint)]">User ID</p>
                 <p className="mt-1 break-all font-mono text-xs text-[var(--text-secondary)]">{account?.id}</p>
               </div>
             </section>

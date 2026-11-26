@@ -112,7 +112,7 @@ export default function Toolbar({
     h-7 px-2.5 flex items-center gap-1 rounded
     border border-transparent hover:border-[var(--line-default)] hover:bg-[var(--fill-default)]
     text-[11px] text-[var(--text-body)] hover:text-[var(--text-primary)]
-    transition-all duration-150 cursor-pointer
+    transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-150 cursor-pointer
     ${disabled ? "opacity-40 cursor-not-allowed" : ""}
   `;
 
@@ -124,7 +124,7 @@ export default function Toolbar({
           <>
             <button
               onClick={handleBack}
-              className="h-8 w-8 flex items-center justify-center rounded-lg border border-[var(--line-default)] hover:border-[var(--line-default)] bg-[var(--surface-raised)] hover:bg-[var(--surface-raised)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-all duration-200 group"
+              className="h-8 w-8 flex items-center justify-center rounded-lg border border-[var(--line-default)] hover:border-[var(--line-default)] bg-[var(--surface-raised)] hover:bg-[var(--surface-raised)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200 group"
               title="Back to Dashboard"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
@@ -135,11 +135,11 @@ export default function Toolbar({
 
         <div className="flex items-center gap-2">
           <img
-            src="/favicon.svg"
+            src="/Readlyn.png"
             alt="Readlyn"
-            width={18}
-            height={18}
-            style={{ imageRendering: "pixelated" }}
+            width={22}
+            height={22}
+            className="object-contain"
           />
           <h1 className="text-[13px] font-semibold text-[var(--text-primary)] tracking-[-0.01em] hidden sm:block">
             Readlyn
@@ -150,7 +150,7 @@ export default function Toolbar({
           <button
             onClick={() => onToolModeChange("select")}
             title="Select tool (V)"
-            className={`h-7 w-8 flex items-center justify-center rounded-md transition-all duration-150 ${
+            className={`h-7 w-8 flex items-center justify-center rounded-md transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-150 ${
               toolMode === "select"
                 ? "bg-[#f5c518] text-[#111113] shadow-sm ring-1 ring-[#e0b400]"
                 : "text-[var(--text-body)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-overlay)]"
@@ -161,7 +161,7 @@ export default function Toolbar({
           <button
             onClick={() => onToolModeChange("hand")}
             title="Hand tool (H)"
-            className={`h-7 w-8 flex items-center justify-center rounded-md transition-all duration-150 ${
+            className={`h-7 w-8 flex items-center justify-center rounded-md transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-150 ${
               toolMode === "hand"
                 ? "bg-[#111113] text-[#ffffff] shadow-sm ring-1 ring-[#111113]"
                 : "text-[var(--text-body)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-overlay)]"
@@ -174,7 +174,7 @@ export default function Toolbar({
         {onToggleLeftPanel && (
           <button
             onClick={onToggleLeftPanel}
-            className="h-7 w-7 flex items-center justify-center rounded border border-[var(--line-default)] hover:bg-[var(--fill-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-all lg:hidden"
+            className="h-7 w-7 flex items-center justify-center rounded border border-[var(--line-default)] hover:bg-[var(--fill-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-[color,background-color,border-color,opacity,box-shadow,transform] lg:hidden"
             title="Toggle prompt and layers panel"
             aria-label="Toggle prompt and layers panel"
           >
@@ -184,7 +184,7 @@ export default function Toolbar({
         {onToggleRightPanel && (
           <button
             onClick={onToggleRightPanel}
-            className="h-7 w-7 flex items-center justify-center rounded border border-[var(--line-default)] hover:bg-[var(--fill-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-all lg:hidden"
+            className="h-7 w-7 flex items-center justify-center rounded border border-[var(--line-default)] hover:bg-[var(--fill-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] transition-[color,background-color,border-color,opacity,box-shadow,transform] lg:hidden"
             title="Toggle properties panel"
             aria-label="Toggle properties panel"
           >
@@ -299,7 +299,7 @@ export default function Toolbar({
 
         <button
           onClick={onClearAll}
-          className="h-7 px-2.5 flex items-center gap-1 rounded border border-transparent hover:border-[var(--danger)]/50 hover:bg-[var(--danger)]/[0.07] text-[11px] text-[var(--text-body)] hover:text-[var(--danger)] transition-all duration-150 cursor-pointer"
+          className="h-7 px-2.5 flex items-center gap-1 rounded border border-transparent hover:border-[var(--danger)]/50 hover:bg-[var(--danger)]/[0.07] text-[11px] text-[var(--text-body)] hover:text-[var(--danger)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-150 cursor-pointer"
           title="Clear canvas"
         >
           <Trash2 className="w-3.5 h-3.5" />

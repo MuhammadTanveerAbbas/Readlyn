@@ -100,7 +100,7 @@
   --accent: #f5c518;
   --accent-hover: #e0b400;
   --accent-ink: #111113;
-  --accent-text: #8a6a00;
+  --accent-text: #f5c518;
   --accent-soft: rgba(245, 197, 24, 0.18);
   --accent-line: rgba(245, 197, 24, 0.45);
 
@@ -134,7 +134,7 @@
 
 @layer base {
   *, ::before, ::after { border-color: var(--line-default); }
-  html, body { overflow-x: hidden; width: 100%; }
+  html, body { overflow-x: clip; width: 100%; }
   html { scroll-behavior: smooth; }
   body {
     background-color: var(--surface-sunken);
@@ -146,7 +146,7 @@
   ::selection { background-color: var(--accent-soft); color: var(--text-primary); }
   input::placeholder, textarea::placeholder { color: var(--text-faint); }
   img, video, svg { max-width: 100%; height: auto; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 700;

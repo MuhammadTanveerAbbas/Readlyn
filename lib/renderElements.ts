@@ -86,7 +86,7 @@ export function createFabricObject(el: InfographicElement): fabric.FabricObject 
         originY: 'center',
         top: -10,
       })
-      val.set('fill', el.valueFill || '#8a6a00')
+      val.set('fill', el.valueFill || '#f5c518')
       
       const lbl = new fabric.IText(el.label || '', {
         fontSize: 11,
@@ -244,7 +244,7 @@ export function addStatBlockElement(canvas: fabric.Canvas): void {
     fontSize: 48,
     fontWeight: '900',
     fontFamily: DISPLAY_FONT,
-    fill: '#8a6a00',
+    fill: '#f5c518',
     originX: 'center',
     originY: 'center',
     top: -12,

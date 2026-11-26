@@ -104,7 +104,7 @@ function LoginForm() {
 
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label className="font-sans text-[11px] text-[var(--text-muted)] tracking-[1px] uppercase">
+            <label className="font-sans text-[11px] text-[var(--text-muted)]">
               Password
             </label>
             <Link
@@ -122,7 +122,7 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
-              className="w-full px-4 py-3 pr-11 rounded-xl bg-[var(--surface-base)] border border-[var(--line-subtle)] text-[var(--text-primary)] text-[13px] font-sans placeholder:text-[var(--text-faint)] focus:outline-none focus:border-[rgba(245,197,24,0.4)] focus:ring-1 focus:ring-[rgba(245,197,24,0.15)] transition-all duration-200"
+              className="w-full px-4 py-3 pr-11 rounded-xl bg-[var(--surface-base)] border border-[var(--line-subtle)] text-[var(--text-primary)] text-[13px] font-sans placeholder:text-[var(--text-faint)] focus:outline-none focus:border-[rgba(245,197,24,0.4)] focus:ring-1 focus:ring-[rgba(245,197,24,0.15)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200"
             />
             <button
               type="button"
@@ -179,7 +179,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 rounded-xl font-sans text-[13px] font-bold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 mt-1"
+          className="w-full py-3 rounded-xl font-sans text-[13px] font-bold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed mt-1"
         >
           {isLoading ? (
             <span className="flex items-center justify-center gap-2">

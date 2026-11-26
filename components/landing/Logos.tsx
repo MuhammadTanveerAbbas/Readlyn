@@ -1,7 +1,7 @@
 export default function Logos() {
   return (
     <section className="flex flex-col items-center w-full bg-[var(--surface-sunken)] py-14 px-6 md:px-[120px] gap-8 border-y border-[var(--line-subtle)]">
-      <span className="font-sans text-[11px] text-[var(--text-muted)] tracking-[0.25em] uppercase">
+      <span className="font-sans text-[11px] text-[var(--text-muted)]">
         What you get out of the box
       </span>
 

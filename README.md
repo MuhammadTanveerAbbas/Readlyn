@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="public/icon.svg" alt="Readlyn Logo" width="80" height="80" />
+  <img src="public/Readlyn.png" alt="Readlyn Logo" width="120" height="120" />
 
 # Readlyn
 
@@ -16,18 +16,6 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
 
----
-
-| 9 Layouts | 5 Themes | 4 Export Formats | Free to Start |
-|:---------:|:--------:|:----------------:|:-------------:|
-| Steps, Stats, Timeline, Compare, List, Pyramid, Funnel, Cycle, Auto | Ocean, Ember, Forest, Slate, Midnight | PNG, SVG, JSON, multi-size ZIP | No credit card during early access |
-
-</div>
-
----
-
-<div align="center">
-  <img src="public/Readlyn.png" alt="Readlyn" width="100%" />
 </div>
 
 ---

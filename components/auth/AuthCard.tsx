@@ -18,12 +18,11 @@ export default function AuthCard({ title, subtitle, children }: AuthCardProps) {
         <div className="flex justify-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
             <img
-              src="/favicon.svg"
+              src="/Readlyn.png"
               alt="Readlyn"
-              width={22}
-              height={22}
-              className="group-hover:scale-110 transition-transform duration-200"
-              style={{ imageRendering: "pixelated" }}
+              width={28}
+              height={28}
+              className="transition-transform duration-200 object-contain"
             />
             <span className="font-sans text-[13px] font-bold text-[var(--text-primary)] tracking-[2.5px]">
               READLYN

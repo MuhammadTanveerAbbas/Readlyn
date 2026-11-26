@@ -151,7 +151,7 @@ export default function DashboardPage() {
           </div>
           <button
             onClick={() => setOpenModal(true)}
-            className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--accent-ink)] transition-all hover:bg-[var(--accent-hover)]"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--accent-ink)] transition-[color,background-color,border-color,opacity,box-shadow,transform] hover:bg-[var(--accent-hover)]"
           >
             <Rocket className="h-4 w-4" />
             Create New Project
@@ -221,7 +221,7 @@ export default function DashboardPage() {
               {!search && (
                 <button
                   onClick={() => setOpenModal(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-bold transition-all hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-bold transition-[color,background-color,border-color,opacity,box-shadow,transform] active:scale-95"
                 >
                   <Sparkles className="h-4 w-4" />
                   Create Your First Project

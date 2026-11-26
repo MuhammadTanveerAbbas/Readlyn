@@ -43,7 +43,7 @@ export default function DevModeInspectModal({
 export function InfographicElement() {
   return (
     <div
-      className="absolute transition-all"
+      className="absolute transition-[color,background-color,border-color,opacity,box-shadow,transform]"
       style={{
         left: "${left}px",
         top: "${top}px",
@@ -131,7 +131,7 @@ export function InfographicElement() {
         <div className="flex items-center gap-2 border-b border-[var(--line-default)] pb-3">
           <button
             onClick={() => setActiveTab("css")}
-            className={`px-3 py-1 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "css"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -141,7 +141,7 @@ export function InfographicElement() {
           </button>
           <button
             onClick={() => setActiveTab("react")}
-            className={`px-3 py-1 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "react"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -151,7 +151,7 @@ export function InfographicElement() {
           </button>
           <button
             onClick={() => setActiveTab("svg")}
-            className={`px-3 py-1 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "svg"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -161,7 +161,7 @@ export function InfographicElement() {
           </button>
           <button
             onClick={() => setActiveTab("json")}
-            className={`px-3 py-1 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "json"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -181,7 +181,7 @@ export function InfographicElement() {
           </span>
           <button
             onClick={copyCode}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-all"
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Copy Snippet
           </button>

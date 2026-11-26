@@ -70,7 +70,7 @@ export default function OnboardingModal({ open, onClose, onStartPrompt }: Onboar
         <h3 className="font-sans text-xl font-bold text-[var(--text-primary)] mb-1">
           {current.title}
         </h3>
-        <p className="font-sans text-xs font-semibold text-[var(--accent-text)] mb-4 uppercase tracking-wider">
+        <p className="font-sans text-xs font-semibold text-[var(--accent-text)] mb-4">
           {current.subtitle}
         </p>
         <p className="font-sans text-xs text-[var(--text-body)] leading-relaxed mb-6">
@@ -82,7 +82,7 @@ export default function OnboardingModal({ open, onClose, onStartPrompt }: Onboar
           {steps.map((_, i) => (
             <div
               key={i}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`h-1.5 rounded-full transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                 i === step ? "w-6 bg-[var(--accent)]" : "w-1.5 bg-[var(--fill-subtle)]0"
               }`}
             />
@@ -100,7 +100,7 @@ export default function OnboardingModal({ open, onClose, onStartPrompt }: Onboar
           )}
           <button
             onClick={nextStep}
-            className="flex-1 py-2.5 rounded-xl bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 py-2.5 rounded-xl bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform] flex items-center justify-center gap-1.5"
           >
             {step === steps.length - 1 ? (
               <>

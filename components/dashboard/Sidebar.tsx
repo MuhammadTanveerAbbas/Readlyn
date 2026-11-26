@@ -131,7 +131,7 @@ export default function Sidebar({ onNewProject, isOpen = false, onClose }: Sideb
   }) => (
     <button
       onClick={toggle}
-      className="flex w-full items-center justify-between px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-faint)] hover:text-[var(--text-muted)] transition-colors"
+      className="flex w-full items-center justify-between px-3 py-1.5 text-[10px] font-semibold text-[var(--text-faint)] hover:text-[var(--text-muted)] transition-colors"
     >
       <span>{label}</span>
       <ChevronDown
@@ -153,11 +153,11 @@ export default function Sidebar({ onNewProject, isOpen = false, onClose }: Sideb
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-5 h-[60px] border-b border-[var(--line-subtle)] shrink-0">
         <img
-          src="/favicon.svg"
+          src="/Readlyn.png"
           alt="Readlyn"
-          width={18}
-          height={18}
-          style={{ imageRendering: "pixelated" }}
+          width={24}
+          height={24}
+          className="object-contain"
         />
         <span className="text-[15px] font-bold tracking-tight text-[var(--text-primary)]">
           Readlyn
@@ -171,7 +171,7 @@ export default function Sidebar({ onNewProject, isOpen = false, onClose }: Sideb
             onNewProject();
             onClose?.();
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-[13px] font-bold text-[var(--accent-ink)] transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-[13px] font-bold text-[var(--accent-ink)] transition-[color,background-color,border-color,opacity,box-shadow,transform] hover:bg-[var(--accent-hover)] active:scale-[0.98]"
         >
           <FolderOpen className="h-3.5 w-3.5" />
           New Project

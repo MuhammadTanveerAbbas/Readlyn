@@ -135,7 +135,7 @@ export default function NewProjectModal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--line-default)] bg-[var(--fill-subtle)] hover:bg-[var(--fill-strong)] transition-all"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--line-default)] bg-[var(--fill-subtle)] hover:bg-[var(--fill-strong)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             <X className="h-4 w-4 text-[var(--text-body)]" />
           </button>
@@ -147,7 +147,7 @@ export default function NewProjectModal({
           <div className="flex gap-2 mb-6">
             <button
               onClick={() => setTab("ai")}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                 tab === "ai"
                   ? "bg-[var(--accent)] text-[var(--text-primary)]"
                   : "bg-[var(--surface-raised)] text-[var(--text-body)] hover:bg-[var(--surface-overlay)] border border-[var(--line-default)]"
@@ -158,7 +158,7 @@ export default function NewProjectModal({
             </button>
             <button
               onClick={() => setTab("blank")}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                 tab === "blank"
                   ? "bg-[var(--accent)] text-[var(--text-primary)]"
                   : "bg-[var(--surface-raised)] text-[var(--text-body)] hover:bg-[var(--surface-overlay)] border border-[var(--line-default)]"
@@ -178,7 +178,7 @@ export default function NewProjectModal({
               <textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                className="w-full h-32 rounded-xl border border-[var(--line-default)] bg-[var(--surface-base)] p-4 text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all resize-none"
+                className="w-full h-32 rounded-xl border border-[var(--line-default)] bg-[var(--surface-base)] p-4 text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] resize-none"
                 placeholder="E.g., 'Create a sales report showing Q4 2024 revenue growth across 5 regions with bar charts and key metrics'"
               />
               <p className="text-xs text-[var(--text-faint)] mt-2">
@@ -191,13 +191,13 @@ export default function NewProjectModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             {/* Canvas Size */}
             <div>
-              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2">
                 Canvas Size
               </label>
               <select
                 value={size}
                 onChange={(e) => setSize(e.target.value as CanvasSize)}
-                className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all cursor-pointer"
+                className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] cursor-pointer"
               >
                 <option value="a4">A4 Portrait</option>
                 <option value="square">Square</option>
@@ -207,14 +207,14 @@ export default function NewProjectModal({
 
             {/* Theme */}
             <div>
-              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2">
                 Color Theme
               </label>
               <div className="relative">
                 <select
                   value={theme}
                   onChange={(e) => setTheme(e.target.value as ThemePalette)}
-                  className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all cursor-pointer appearance-none"
+                  className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] cursor-pointer appearance-none"
                 >
                   {Object.entries(THEME_COLORS).map(([key, { name }]) => (
                     <option key={key} value={key}>
@@ -231,14 +231,14 @@ export default function NewProjectModal({
 
             {/* Style */}
             <div>
-              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-[var(--text-body)] mb-2">
                 Layout Style
               </label>
               <div className="relative">
                 <select
                   value={style}
                   onChange={(e) => setStyle(e.target.value as StylePreset)}
-                  className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all cursor-pointer appearance-none"
+                  className="w-full h-11 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] cursor-pointer appearance-none"
                 >
                   <option value="auto">Auto</option>
                   <option value="steps">Steps</option>
@@ -272,14 +272,14 @@ export default function NewProjectModal({
             <button
               onClick={onClose}
               disabled={pending}
-              className="px-5 py-2.5 rounded-lg border border-[var(--line-default)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-default)] transition-all disabled:opacity-50"
+              className="px-5 py-2.5 rounded-lg border border-[var(--line-default)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-default)] transition-[color,background-color,border-color,opacity,box-shadow,transform] disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               disabled={pending || (tab === "ai" && !prompt.trim())}
               onClick={() => createProject(tab === "ai")}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--accent-hover)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {pending ? (
                 <>

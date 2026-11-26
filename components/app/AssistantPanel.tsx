@@ -219,13 +219,13 @@ export default function AssistantPanel({ open, onClose }: AssistantPanelProps) {
             placeholder="Ask anything about the editor…"
             rows={1}
             disabled={loading}
-            className="flex-1 px-3 py-2 text-[12px] bg-(--surface-raised) border border-(--line-default) rounded-lg text-(--text-primary) placeholder:text-(--text-faint) resize-none focus:outline-none focus:border-(--line-strong) transition-all leading-relaxed disabled:opacity-50"
+            className="flex-1 px-3 py-2 text-[12px] bg-(--surface-raised) border border-(--line-default) rounded-lg text-(--text-primary) placeholder:text-(--text-faint) resize-none focus:outline-none focus:border-(--line-strong) transition-[color,background-color,border-color,opacity,box-shadow,transform] leading-relaxed disabled:opacity-50"
             style={{ minHeight: "36px" }}
           />
           <button
             onClick={() => sendMessage(input)}
             disabled={loading || !input.trim()}
-            className="h-9 w-9 flex items-center justify-center rounded-lg bg-(--accent) hover:bg-(--accent-hover) disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
+            className="h-9 w-9 flex items-center justify-center rounded-lg bg-(--accent) hover:bg-(--accent-hover) disabled:opacity-40 disabled:cursor-not-allowed transition-[color,background-color,border-color,opacity,box-shadow,transform] shrink-0"
             aria-label="Send"
           >
             {loading ? (

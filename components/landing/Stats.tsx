@@ -99,7 +99,7 @@ export default function Stats() {
 
                 {/* value badge */}
                 <span
-                  className="font-mono font-black leading-none"
+                  className="font-mono font-bold leading-none"
                   style={{
                     fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
                     letterSpacing: "-0.04em",

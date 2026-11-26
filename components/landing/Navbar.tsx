@@ -39,7 +39,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      className="fixed top-0 left-0 right-0 z-50 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
         style={{
           background: "var(--surface-base)",
           borderBottom: "1px solid var(--line-subtle)",
@@ -51,12 +51,11 @@ export default function Navbar() {
         <a href="/" className="flex items-center gap-[10px] shrink-0 group">
           <div className="relative">
             <img
-              src="/favicon.svg"
+              src="/Readlyn.png"
               alt="Readlyn"
-              width={22}
-              height={22}
-              className="group-hover:scale-110 transition-transform duration-200"
-              style={{ imageRendering: "pixelated" }}
+              width={32}
+              height={32}
+              className="transition-transform duration-200 object-contain"
             />
           </div>
           <span className="font-sans text-[13px] font-bold text-[var(--text-primary)] tracking-[2.5px]">
@@ -86,7 +85,7 @@ export default function Navbar() {
               >
                 {label}
                 <span
-                  className="absolute left-0 -bottom-[2px] h-[1px] bg-[var(--accent)] transition-all duration-300"
+                  className="absolute left-0 -bottom-[2px] h-[1px] bg-[var(--accent)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
                   style={{ width: isActive ? "100%" : "0%" }}
                 />
               </button>
@@ -100,10 +99,10 @@ export default function Navbar() {
             href="/signup"
             className="relative flex items-center gap-[7px] px-5 py-2 rounded-lg text-[12px] font-bold text-[var(--accent-ink)]
                        bg-[var(--accent)] hover:bg-[var(--accent-hover)]
-                       transition-all duration-200
+                       transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200
                       
                       
-                       hover:scale-[1.02] active:scale-[0.98] font-sans tracking-wide"
+                       active:scale-[0.98] font-sans tracking-wide"
           >
             {/* Spark / bolt icon */}
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -142,7 +141,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className="md:hidden overflow-hidden transition-all duration-300"
+        className="md:hidden overflow-hidden transition-[max-height] duration-300"
         style={{
           maxHeight: menuOpen ? "400px" : "0px",
           background: "var(--surface-base)",

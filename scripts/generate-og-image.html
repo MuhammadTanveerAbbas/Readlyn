@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate OG Image</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0b0c;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        #canvas-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        canvas {
+            border: 1px solid #333;
+        }
+        
+        .controls {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        button {
+            background: #f5c518;
+            color: #0b0b0c;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background: #d4a916;
+        }
+        
+        .instructions {
+            color: #999;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container">
+        <canvas id="ogCanvas" width="1200" height="630"></canvas>
+    </div>
+    
+    <div class="controls">
+        <button id="downloadBtn">Download OG Image (PNG)</button>
+        <button id="regenerateBtn">Regenerate</button>
+    </div>
+    
+    <div class="instructions">
+        Right-click the image above and "Save image as..." or click Download button
+    </div>
+
+    <script>
+        const canvas = document.getElementById('ogCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function generateOGImage() {
+            // Background
+            ctx.fillStyle = '#0b0b0c';
+            ctx.fillRect(0, 0, 1200, 630);
+            
+            // Grid pattern (subtle)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < 1200; x += 60) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 630);
+                ctx.stroke();
+            }
+            for (let y = 0; y < 630; y += 60) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(1200, y);
+                ctx.stroke();
+            }
+            
+            // Accent glow (top-left)
+            const gradient = ctx.createRadialGradient(300, 150, 0, 300, 150, 400);
+            gradient.addColorStop(0, 'rgba(245, 197, 24, 0.08)');
+            gradient.addColorStop(1, 'rgba(245, 197, 24, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 630);
+            
+            // Load and draw logo
+            const logo = new Image();
+            logo.onload = function() {
+                // Center logo
+                const logoSize = 180;
+                const logoX = (1200 - logoSize) / 2;
+                const logoY = 120;
+                ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
+                
+                // Title below logo
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 72px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText('Readlyn', 600, 330);
+                
+                // Description below title
+                ctx.fillStyle = '#999999';
+                ctx.font = '28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.fillText('Turn prompts into structured editable infographics', 600, 420);
+                
+                // Accent line
+                ctx.fillStyle = '#f5c518';
+                ctx.fillRect(450, 490, 300, 3);
+            };
+            logo.src = '../public/Readlyn.png';
+        }
+        
+        // Initial generation
+        generateOGImage();
+        
+        // Download handler
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const link = document.createElement('a');
+            link.download = 'og-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+        
+        // Regenerate handler
+        document.getElementById('regenerateBtn').addEventListener('click', function() {
+            ctx.clearRect(0, 0, 1200, 630);
+            generateOGImage();
+        });
+    </script>
+</body>
+</html>

@@ -467,23 +467,16 @@ export default function Hero() {
       <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16 w-full max-w-[1200px] mx-auto px-6 md:px-12 pt-16 pb-10">
         {/* Left: text */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full lg:w-[480px] shrink-0">
-          {/* Badge */}
-          <div className="hero-enter-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--line-default)] bg-[var(--fill-subtle)] mb-6">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-70" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--success)]" />
-            </span>
-            <span className="font-sans text-[10px] text-[var(--text-body)] tracking-[0.18em] uppercase">
-              Early access open
-            </span>
-          </div>
+          <p className="hero-enter-0 font-sans text-[11px] text-[var(--text-muted)] mb-6">
+            Early access open
+          </p>
 
           {/* Headline */}
           <h1
             className="hero-enter-1 font-display text-[var(--text-primary)]"
             style={{
               fontSize: "clamp(2.8rem, 5.5vw, 4.2rem)",
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: "-0.04em",
               lineHeight: 1.02,
             }}
@@ -526,7 +519,7 @@ export default function Hero() {
             {/* Primary: Start free spark/bolt icon */}
             <a
               href="/signup"
-              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-xl font-sans text-[13px] font-bold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-xl font-sans text-[13px] font-bold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200 active:scale-[0.98]"
             >
               {/* Bolt / spark */}
               <svg
@@ -535,7 +528,7 @@ export default function Hero() {
                 viewBox="0 0 16 16"
                 fill="none"
                 aria-hidden="true"
-                className="shrink-0 group-hover:scale-110 transition-transform"
+                className="shrink-0 transition-transform"
               >
                 <path
                   d="M9.5 1L3 9.5h5L6 15l7.5-8.5H8.5L9.5 1z"
@@ -550,7 +543,7 @@ export default function Hero() {
             {/* Secondary: Log in key icon */}
             <a
               href="/login"
-              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-xl font-sans text-[12px] text-[var(--text-body)] tracking-[0.5px] border border-[var(--line-default)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-xl font-sans text-[12px] text-[var(--text-body)] tracking-[0.5px] border border-[var(--line-default)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200 active:scale-[0.98]"
             >
               {/* Key icon */}
               <svg
@@ -568,8 +561,8 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="hero-enter-4 font-sans text-[10px] text-[var(--text-muted)] tracking-[2px] mt-3">
-            No credit card  Free plan  Early access
+          <p className="hero-enter-4 font-sans text-[11px] text-[var(--text-muted)] mt-3">
+            No credit card required
           </p>
         </div>
 

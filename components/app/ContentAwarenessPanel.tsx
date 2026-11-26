@@ -42,7 +42,7 @@ export default function ContentAwarenessPanel({
         {/* Readability */}
         {readability.length > 0 ? (
           <div>
-            <p className="text-[10px] font-medium text-[var(--text-faint)] uppercase tracking-wide mb-1">
+            <p className="text-[10px] font-medium text-[var(--text-faint)] mb-1">
               Readability
             </p>
             <div className="space-y-1">
@@ -71,7 +71,7 @@ export default function ContentAwarenessPanel({
         {/* Overflow warnings */}
         {overflow.length > 0 && (
           <div>
-            <p className="text-[10px] font-medium text-[var(--text-faint)] uppercase tracking-wide mb-1">
+            <p className="text-[10px] font-medium text-[var(--text-faint)] mb-1">
               Overflow
             </p>
             <div className="space-y-1">
@@ -91,7 +91,7 @@ export default function ContentAwarenessPanel({
         {/* Fact checks */}
         {factChecks.length > 0 && (
           <div>
-            <p className="text-[10px] font-medium text-[var(--text-faint)] uppercase tracking-wide mb-1">
+            <p className="text-[10px] font-medium text-[var(--text-faint)] mb-1">
               Verify
             </p>
             <div className="space-y-1">

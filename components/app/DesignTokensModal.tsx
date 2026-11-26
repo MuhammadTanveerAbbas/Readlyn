@@ -62,7 +62,7 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
         <div className="flex items-center gap-2 border-b border-[var(--line-default)] py-3">
           <button
             onClick={() => setActiveTab("visual")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "visual"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -72,7 +72,7 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
           </button>
           <button
             onClick={() => setActiveTab("json")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
               activeTab === "json"
                 ? "bg-[var(--accent)] text-[var(--text-primary)] font-bold"
                 : "text-[var(--text-body)] hover:bg-[var(--fill-default)]"
@@ -86,7 +86,7 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
           {activeTab === "visual" ? (
             <div className="space-y-6">
               <div>
-                <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-[var(--accent-text)] mb-3">
+                <h4 className="font-sans text-xs font-bold text-[var(--accent-text)] mb-3">
                   Color Scale (Primary & Semantic)
                 </h4>
                 <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
@@ -103,7 +103,7 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
               </div>
 
               <div>
-                <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-[var(--accent-text)] mb-3">
+                <h4 className="font-sans text-xs font-bold text-[var(--accent-text)] mb-3">
                   Spacing Scale
                 </h4>
                 <div className="flex flex-wrap gap-3">
@@ -120,7 +120,7 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
               </div>
 
               <div>
-                <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-[var(--accent-text)] mb-3">
+                <h4 className="font-sans text-xs font-bold text-[var(--accent-text)] mb-3">
                   Radius Tokens
                 </h4>
                 <div className="flex flex-wrap gap-3">
@@ -150,13 +150,13 @@ export default function DesignTokensModal({ open, onClose }: DesignTokensModalPr
           <div className="flex items-center gap-2">
             <button
               onClick={copyToClipboard}
-              className="px-4 py-2 rounded-lg border border-[var(--line-default)] font-sans text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-strong)] transition-all"
+              className="px-4 py-2 rounded-lg border border-[var(--line-default)] font-sans text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-strong)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
             >
               Copy JSON
             </button>
             <button
               onClick={downloadJson}
-              className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-all"
+              className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
             >
               Download tokens.json
             </button>

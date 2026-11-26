@@ -46,13 +46,13 @@ export default function ProtectedError({
         <div className="flex gap-3">
           <button
             onClick={reset}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-primary)] text-sm font-semibold transition-all"
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-primary)] text-sm font-semibold transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Try again
           </button>
           <a
             href="/dashboard"
-            className="px-4 py-2 rounded-lg border border-[var(--line-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] text-sm transition-all"
+            className="px-4 py-2 rounded-lg border border-[var(--line-default)] text-[var(--text-body)] hover:text-[var(--text-primary)] text-sm transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Go to dashboard
           </a>

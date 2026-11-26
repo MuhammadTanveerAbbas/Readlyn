@@ -108,7 +108,7 @@ export default function Comparison() {
       className="flex flex-col w-full bg-[var(--surface-sunken)] py-16 px-4 sm:py-20 sm:px-6 md:py-[120px] md:px-[120px] gap-10 sm:gap-14 md:gap-[72px]"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)] tracking-[0.2em] uppercase">
+        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
             Capabilities
           </span>
         <h2
@@ -132,11 +132,11 @@ export default function Comparison() {
             key={row.feature}
             className="group relative flex flex-col gap-4 p-6 sm:p-7 rounded-2xl overflow-hidden
                        border border-[var(--line-subtle)] bg-[var(--surface-base)]
-                       hover:border-[var(--line-default)] transition-all duration-500
-                       hover:-translate-y-1"
+                       hover:border-[var(--line-default)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500
+                      "
           >
             <div
-              className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shrink-0"
+              className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300  shrink-0"
               style={{
                 backgroundColor: `${row.accent}12`,
                 border: `1px solid ${row.accent}25`,

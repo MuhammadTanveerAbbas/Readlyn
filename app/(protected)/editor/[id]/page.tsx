@@ -573,7 +573,7 @@ export default function EditorPage() {
       {/* Status banners */}
       {isOffline && (
         <div className="bg-[var(--fill-default)] border-b border-[var(--line-default)] px-4 py-1 text-center text-xs text-[var(--warning)] flex items-center justify-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--warning)] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--warning)]" />
           Offline changes are saved locally and will sync when reconnected.
         </div>
       )}

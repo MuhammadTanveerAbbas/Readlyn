@@ -189,13 +189,13 @@ export default function BrandKitModal({ open, onClose, canvas }: BrandKitModalPr
         <div className="border-t border-[var(--line-default)] pt-4 flex justify-end gap-2">
           <button
             onClick={saveBrandKit}
-            className="px-4 py-2 rounded-lg border border-[var(--line-default)] font-sans text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-strong)] transition-all"
+            className="px-4 py-2 rounded-lg border border-[var(--line-default)] font-sans text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--fill-strong)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Save Brand Kit
           </button>
           <button
             onClick={applyBrandToCanvas}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-all"
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] font-sans text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--accent-hover)] transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           >
             Apply to Canvas
           </button>

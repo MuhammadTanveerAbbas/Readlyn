@@ -12,7 +12,7 @@ export default function Testimonials() {
     >
       {/* Header */}
       <div className="flex flex-col gap-4 max-w-[640px]">
-          <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)] tracking-[0.2em] uppercase">
+          <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
               Early access
             </span>
         <h2
@@ -99,7 +99,7 @@ export default function Testimonials() {
             key={i}
             className="group relative flex flex-col gap-5 p-8 rounded-2xl overflow-hidden
                        border border-[var(--line-subtle)] bg-[var(--surface-base)]
-                       hover:border-[var(--line-default)] transition-all duration-500 hover:-translate-y-1"
+                       hover:border-[var(--line-default)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
           >
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -124,7 +124,7 @@ export default function Testimonials() {
               href={card.href}
               target={card.href.startsWith("http") ? "_blank" : undefined}
               rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="mt-auto font-sans text-[11px] tracking-[0.1em] uppercase hover:underline"
+              className="mt-auto font-sans text-[11px] hover:underline"
               style={{ color: card.color }}
             >
               {card.cta}

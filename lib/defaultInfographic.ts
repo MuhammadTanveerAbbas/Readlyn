@@ -27,7 +27,7 @@ export const DEFAULT_INFOGRAPHIC: InfographicData = {
     { id: 's1-num', type: 'text', x: 72, y: 238, text: '01', fontSize: 36, fontWeight: '900', fontFamily: BODY_FONT, fill: '#f5c518', textAlign: 'left', width: 420, opacity: 0.2, zIndex: 6 },
     { id: 's1-title', type: 'text', x: 72, y: 280, text: 'Validate Your Idea', fontSize: 22, fontWeight: 'bold', fontFamily: BODY_FONT, fill: '#111113', textAlign: 'left', width: 420, opacity: 1, zIndex: 10 },
     { id: 's1-body', type: 'text', x: 72, y: 310, text: 'Talk to 20+ potential customers. Find a burning problem worth solving.', fontSize: 14, fontWeight: 'normal', fontFamily: BODY_FONT, fill: '#52525b', textAlign: 'left', width: 420, opacity: 1, zIndex: 10 },
-    { id: 's1-stat', type: 'stat', x: 620, y: 250, width: 130, height: 90, bgFill: '#f3e8ff', valueFill: '#8a6a00', labelFill: '#52525b', value: '42%', label: 'fail due to no market need', rx: 10, zIndex: 8 },
+    { id: 's1-stat', type: 'stat', x: 620, y: 250, width: 130, height: 90, bgFill: '#f3e8ff', valueFill: '#f5c518', labelFill: '#52525b', value: '42%', label: 'fail due to no market need', rx: 10, zIndex: 8 },
 
     // Step 2
     { id: 's2-accent', type: 'rect', x: 48, y: 390, width: 6, height: 130, fill: '#f97316', rx: 3, opacity: 1, stroke: null, strokeWidth: null, zIndex: 5 },

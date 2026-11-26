@@ -12,9 +12,9 @@ export default function LegalPage({ title, updated, children }: LegalPageProps) 
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.15em] uppercase text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors"
+          className="mb-8 inline-flex items-center gap-2 font-sans text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors"
         >
-          ← Back to Readlyn
+          Back to Readlyn
         </Link>
 
         <h1 className="font-sans text-3xl md:text-4xl font-bold text-[var(--text-primary)] tracking-[-0.03em] mb-2">

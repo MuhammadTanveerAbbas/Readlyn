@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: "/Readlyn.png",
-        width: 1583,
-        height: 746,
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
         alt: "Readlyn | AI-powered infographic generator",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/Readlyn.png"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

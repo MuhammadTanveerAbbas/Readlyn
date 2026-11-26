@@ -50,7 +50,7 @@ export default function FAQ() {
         {/* Left */}
         <div className="flex flex-col gap-6 w-full max-w-[520px]">
           <div className="flex flex-col gap-4">
-              <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)] tracking-[0.2em] uppercase">
+              <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
                 FAQ
               </span>
             <h2
@@ -91,7 +91,7 @@ export default function FAQ() {
               href="https://github.com/MuhammadTanveerAbbas/Readlyn/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.15em] text-[var(--accent-text)] uppercase hover:underline"
+              className="inline-flex items-center gap-2 font-sans text-[11px] text-[var(--accent-text)] hover:underline"
             >
               Open an issue
             </a>
@@ -118,7 +118,7 @@ export default function FAQ() {
                     {faq.question}
                   </span>
                   <div
-                    className="flex items-center justify-center w-7 h-7 rounded-full shrink-0 transition-all duration-300"
+                    className="flex items-center justify-center w-7 h-7 rounded-full shrink-0 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
                     style={{
                       backgroundColor: isOpen
                         ? "rgba(245,197,24,0.12)"
@@ -148,7 +148,7 @@ export default function FAQ() {
                   </div>
                 </button>
                 <div
-                  className="overflow-hidden transition-all duration-300"
+                  className="overflow-hidden transition-[max-height] duration-300"
                   style={{ maxHeight: isOpen ? "200px" : "0px" }}
                 >
                   <div className="px-6 pb-5">

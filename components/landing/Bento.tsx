@@ -92,7 +92,7 @@ export default function Bento() {
       className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)] tracking-[0.2em] uppercase">
+        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
             Capabilities
           </span>
         <h2
@@ -125,7 +125,7 @@ function BentoCard({ item }: { item: (typeof items)[0] }) {
   return (
     <div
       className={`group relative flex flex-col gap-5 p-8 md:p-10 rounded-2xl overflow-hidden
-                  transition-all duration-500 hover:-translate-y-1
+                  transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500
                   ${isFeatured ? "border-2" : "border"}
                   ${isYellow ? "" : "hover:border-opacity-30"}`}
       style={{

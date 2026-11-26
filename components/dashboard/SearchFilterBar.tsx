@@ -30,7 +30,7 @@ export default function SearchFilterBar({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects..."
-            className="h-11 w-full rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all"
+            className="h-11 w-full rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform]"
           />
         </div>
 
@@ -41,7 +41,7 @@ export default function SearchFilterBar({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="h-11 appearance-none rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-10 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-all cursor-pointer"
+              className="h-11 appearance-none rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] pl-10 pr-10 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 transition-[color,background-color,border-color,opacity,box-shadow,transform] cursor-pointer"
             >
               <option value="updated">Last Edited</option>
               <option value="created">Date Created</option>
@@ -68,7 +68,7 @@ export default function SearchFilterBar({
           <div className="flex items-center gap-1 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] p-1">
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex h-9 w-9 items-center justify-center rounded-md transition-all ${
+              className={`flex h-9 w-9 items-center justify-center rounded-md transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                 viewMode === "grid"
                   ? "bg-[var(--accent)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--fill-default)]"
@@ -79,7 +79,7 @@ export default function SearchFilterBar({
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`flex h-9 w-9 items-center justify-center rounded-md transition-all ${
+              className={`flex h-9 w-9 items-center justify-center rounded-md transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
                 viewMode === "list"
                   ? "bg-[var(--accent)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--fill-default)]"

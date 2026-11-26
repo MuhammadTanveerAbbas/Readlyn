@@ -83,7 +83,7 @@ export default function PropertiesPanel({
   const inputFocusStyle =
     "focus:border-[var(--line-strong)] focus:ring-1 focus:ring-[var(--fill-strong)]";
 
-  const labelCls = "text-[10px] font-medium uppercase tracking-wide";
+  const labelCls = "text-[10px] font-medium";
   const labelStyle = { color: "var(--text-body)" };
   const sectionCls = "px-3 py-2.5 space-y-2";
   const sectionStyle = { borderBottom: "1px solid rgba(16,17,19,0.07)" };
@@ -352,7 +352,7 @@ export default function PropertiesPanel({
                 <button
                   key={val}
                   onClick={() => onUpdateProperty("textAlign", val)}
-                  className="flex-1 h-6 flex items-center justify-center rounded border transition-all"
+                  className="flex-1 h-6 flex items-center justify-center rounded border transition-[color,background-color,border-color,opacity,box-shadow,transform]"
                   style={{
                     backgroundColor:
                       properties.textAlign === val ? "var(--surface-overlay)" : "transparent",
@@ -432,7 +432,7 @@ export default function PropertiesPanel({
             <button
               key={label}
               onClick={onClick}
-              className={`h-6 flex items-center justify-center gap-1 rounded text-[10px] transition-all active:scale-95 ${
+              className={`h-6 flex items-center justify-center gap-1 rounded text-[10px] transition-[color,background-color,border-color,opacity,box-shadow,transform] active:scale-95 ${
                 danger
                   ? "bg-[var(--danger-soft)] border border-transparent text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white hover:border-[var(--danger)]"
                   : "border border-[var(--line-default)] text-[var(--text-body)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)]"

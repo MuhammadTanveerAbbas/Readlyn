@@ -183,7 +183,7 @@ export default function LayersPanel({
     <div className="flex flex-col min-h-0 h-full">
       {!hideSectionHeader && (
         <div className="px-3 py-2 flex items-center justify-between shrink-0">
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-faint)]">
+          <span className="text-[10px] font-semibold text-[var(--text-faint)]">
             Layers
           </span>
           <span className="text-[10px] text-[var(--text-faint)] tabular-nums">{layers.length}</span>
@@ -216,7 +216,7 @@ export default function LayersPanel({
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(layers.indexOf(layer), e)}
                   onClick={() => selectLayer(layer)}
-                  className={`group flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] cursor-pointer transition-all duration-100 ${
+                  className={`group flex items-center gap-2 px-2 py-1.5 rounded-md text-[11px] cursor-pointer transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-100 ${
                     isSelected
                       ? "bg-[var(--accent)]/10 border border-[var(--accent)]/30"
                       : "border border-transparent hover:bg-[var(--fill-default)] hover:border-[var(--line-subtle)]"

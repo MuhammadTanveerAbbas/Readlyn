@@ -23,7 +23,7 @@ function sliderToZoom(pos: number) {
 }
 
 const btnCls =
-  "w-6 h-6 flex items-center justify-center rounded transition-all active:scale-90";
+  "w-6 h-6 flex items-center justify-center rounded transition-[color,background-color,border-color,opacity,box-shadow,transform] active:scale-90";
 const btnStyle = { color: "var(--text-body)" };
 
 export default function ZoomSlider({

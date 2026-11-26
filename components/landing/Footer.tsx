@@ -156,11 +156,11 @@ export default function Footer() {
         <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1 lg:pr-8">
           <div className="flex items-center gap-[10px]">
             <img
-              src="/favicon.svg"
+              src="/Readlyn.png"
               alt="Readlyn"
-              width={20}
-              height={20}
-              style={{ imageRendering: "pixelated" }}
+              width={28}
+              height={28}
+              className="object-contain"
             />
             <span className="font-sans text-[13px] font-bold text-[var(--text-primary)] tracking-[2.5px]">
               READLYN
@@ -179,7 +179,7 @@ export default function Footer() {
               border: "1px solid rgba(99,102,241,0.18)",
             }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--info)] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--info)]" />
             <span className="font-sans text-[10px] text-[var(--info)] tracking-[1.5px] opacity-70">
               EARLY ACCESS OPEN
             </span>
@@ -188,7 +188,7 @@ export default function Footer() {
 
         {/* Product */}
         <div className="flex flex-col gap-4">
-          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)] tracking-[0.25em] uppercase">
+          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Product
           </span>
           <div className="flex flex-col gap-3">
@@ -209,7 +209,7 @@ export default function Footer() {
 
         {/* Open Source */}
         <div className="flex flex-col gap-4">
-          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)] tracking-[0.25em] uppercase">
+          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Open Source
           </span>
           <div className="flex flex-col gap-3">
@@ -232,7 +232,7 @@ export default function Footer() {
 
         {/* Legal */}
         <div className="flex flex-col gap-4">
-          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)] tracking-[0.25em] uppercase">
+          <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Legal
           </span>
           <div className="flex flex-col gap-3">
@@ -268,7 +268,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--line-subtle)] bg-[var(--fill-subtle)] text-[var(--text-muted)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)] hover:bg-[var(--fill-default)] transition-all duration-200"
+              className="flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--line-subtle)] bg-[var(--fill-subtle)] text-[var(--text-muted)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)] hover:bg-[var(--fill-default)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200"
             >
               {s.icon}
             </a>
