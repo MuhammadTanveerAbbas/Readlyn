@@ -261,11 +261,11 @@ export default function Features() {
     <section
       id="features"
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-(--surface-sunken) py-20 px-6 md:py-30 md:px-30 gap-14 md:gap-18"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-30 md:px-30 gap-14 md:gap-18"
     >
       {/* heading */}
       <div className="flex flex-col gap-4 max-w-150">
-        <span className="font-sans text-[11px] font-semibold text-(--accent-text)">
+        <span className="font-sans text-[11px] font-semibold text-[#a16207]">
           Features
         </span>
         <h2

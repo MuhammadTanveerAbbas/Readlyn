@@ -36,10 +36,10 @@ export default function HowItWorks() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
+        <span className="font-sans text-[11px] font-semibold text-[#a16207]">
             How it works
           </span>
         <h2

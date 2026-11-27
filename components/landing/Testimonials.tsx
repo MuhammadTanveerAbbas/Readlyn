@@ -8,11 +8,11 @@ export default function Testimonials() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
     >
       {/* Header */}
       <div className="flex flex-col gap-4 max-w-[640px]">
-          <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
+          <span className="font-sans text-[11px] font-semibold text-[#a16207]">
               Early access
             </span>
         <h2
@@ -39,7 +39,7 @@ export default function Testimonials() {
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
                   d="M10 2L3 7v11h5v-5h4v5h5V7L10 2z"
-                  stroke="var(--accent)"
+                  stroke="#a16207"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 />

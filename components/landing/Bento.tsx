@@ -89,10 +89,10 @@ export default function Bento() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
+        <span className="font-sans text-[11px] font-semibold text-[#a16207]">
             Capabilities
           </span>
         <h2
@@ -126,17 +126,16 @@ function BentoCard({ item }: { item: (typeof items)[0] }) {
     <div
       className={`group relative flex flex-col gap-5 p-8 md:p-10 rounded-2xl overflow-hidden
                   transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500
-                  ${isFeatured ? "border-2" : "border"}
-                  ${isYellow ? "" : "hover:border-opacity-30"}`}
+                  ${isFeatured ? "border-2" : "border"}`}
       style={{
         backgroundColor: item.bg,
         borderColor: isFeatured
-          ? `${item.accent}40`
+          ? `color-mix(in srgb, ${item.accent} 28%, transparent)`
           : item.dark
             ? "rgba(16,17,19,0.07)"
             : "transparent",
         minHeight: "260px",
-        boxShadow: isFeatured ? "0 20px 60px rgba(17,17,19,0.10)" : undefined,
+        boxShadow: isFeatured ? "var(--elevation-raised)" : undefined,
       }}
     >
       <span
@@ -168,8 +167,12 @@ function BentoCard({ item }: { item: (typeof items)[0] }) {
         <div
           className="inline-flex items-center justify-center h-[26px] px-3 rounded-full"
           style={{
-            backgroundColor: isYellow ? "rgba(255,255,255,0.55)" : `${item.accent}12`,
-            border: isYellow ? "none" : `1px solid ${item.accent}30`,
+            backgroundColor: isYellow
+              ? "rgba(255,255,255,0.55)"
+              : `color-mix(in srgb, ${item.accent} 10%, transparent)`,
+            border: isYellow
+              ? "none"
+              : `1px solid color-mix(in srgb, ${item.accent} 28%, transparent)`,
           }}
         >
           <span

@@ -1,6 +1,6 @@
 export default function Logos() {
   return (
-    <section className="flex flex-col items-center w-full bg-[var(--surface-sunken)] py-14 px-6 md:px-[120px] gap-8 border-y border-[var(--line-subtle)]">
+    <section className="flex flex-col items-center w-full bg-[var(--surface-base)] py-14 px-6 md:px-[120px] gap-8">
       <span className="font-sans text-[11px] text-[var(--text-muted)]">
         What you get out of the box
       </span>
@@ -12,7 +12,7 @@ export default function Logos() {
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M8 1v14M1 8h14"
-                  stroke="var(--accent)"
+                  stroke="#a16207"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -26,7 +26,7 @@ export default function Logos() {
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M8 1L10 6.5H16L11 9.5L13 15L8 12L3 15L5 9.5L0 6.5H6L8 1Z"
-                  stroke="var(--accent)"
+                  stroke="#a16207"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 />
@@ -40,7 +40,7 @@ export default function Logos() {
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M3 8l3.5 3.5L13 4"
-                  stroke="var(--accent)"
+                  stroke="#a16207"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"

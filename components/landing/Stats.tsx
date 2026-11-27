@@ -70,7 +70,7 @@ export default function Stats() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="relative w-full py-16 md:py-20 bg-(--surface-sunken)"
+      className="relative w-full py-16 md:py-20 bg-[var(--surface-base)]"
       style={{
         borderTop:    "1px solid rgba(16,17,19,0.06)",
         borderBottom: "1px solid rgba(16,17,19,0.06)",

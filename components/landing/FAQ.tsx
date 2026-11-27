@@ -44,13 +44,13 @@ export default function FAQ() {
     <section
       id="faq"
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-sunken)] py-20 px-6 md:py-[120px] md:px-[120px]"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-[120px] md:px-[120px]"
     >
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
         {/* Left */}
         <div className="flex flex-col gap-6 w-full max-w-[520px]">
           <div className="flex flex-col gap-4">
-              <span className="font-sans text-[11px] font-semibold text-[var(--accent-text)]">
+              <span className="font-sans text-[11px] font-semibold text-[#a16207]">
                 FAQ
               </span>
             <h2
@@ -73,7 +73,7 @@ export default function FAQ() {
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path
                     d="M7 1a6 6 0 1 0 0 12A6 6 0 0 0 7 1zm0 9.5v-1m0-5.5v4"
-                    stroke="var(--accent)"
+                    stroke="#a16207"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                   />
@@ -91,7 +91,7 @@ export default function FAQ() {
               href="https://github.com/MuhammadTanveerAbbas/Readlyn/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-[11px] text-[var(--accent-text)] hover:underline"
+              className="inline-flex items-center gap-2 font-sans text-[11px] text-[#a16207] hover:underline"
             >
               Open an issue
             </a>
@@ -140,7 +140,7 @@ export default function FAQ() {
                     >
                       <path
                         d="M5 1v8M1 5h8"
-                        stroke={isOpen ? "var(--accent)" : "var(--text-muted)"}
+                        stroke={isOpen ? "#a16207" : "var(--text-muted)"}
                         strokeWidth="1.5"
                         strokeLinecap="round"
                       />

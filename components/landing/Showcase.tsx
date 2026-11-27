@@ -176,7 +176,7 @@ export default function Showcase() {
     <section
       id="showcase"
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="relative w-full bg-[var(--surface-sunken)] pt-20 md:pt-[100px] pb-16 md:pb-[100px] overflow-hidden"
+      className="relative w-full bg-[var(--surface-base)] pt-20 md:pt-[100px] pb-16 md:pb-[100px] overflow-hidden"
     >
       {/* Header */}
       <div className="flex flex-col gap-10 px-6 md:px-[120px] mb-10">
@@ -213,8 +213,8 @@ export default function Showcase() {
                 onClick={() => setActive(i)}
                 className="group relative flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full border font-sans text-[12px] font-medium tracking-[0.2px] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300 cursor-pointer"
                 style={{
-                  backgroundColor: isActive ? `${s.accentHex}12` : "rgba(16,17,19,0.03)",
-                  borderColor: isActive ? `${s.accentHex}40` : "rgba(16,17,19,0.08)",
+                  backgroundColor: isActive ? `${s.accentHex}12` : "var(--surface-base)",
+                  borderColor: "var(--line-default)",
                   color: isActive ? s.accentHex : "var(--text-muted)",
                   boxShadow: "none",
                 }}
@@ -242,9 +242,6 @@ export default function Showcase() {
           className="relative w-full rounded-3xl overflow-hidden transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
           style={{ border: `1px solid ${slide.border}`, backgroundColor: slide.bg }}
         >
-          {/* Top accent line */}
-          <div className="absolute top-0 inset-x-0 h-px transition-colors duration-500" style={{ backgroundColor: slide.accent, opacity: 0.6 }} />
-
           <div className="grid md:grid-cols-[1fr_1.1fr] min-h-[380px] md:min-h-[420px]">
             {/* Left info */}
             <div className="flex flex-col justify-between p-8 md:p-10 border-b md:border-b-0 md:border-r border-[var(--line-subtle)]">

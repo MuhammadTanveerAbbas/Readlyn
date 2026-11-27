@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
-import PixelDivider from "@/components/landing/PixelDivider";
 import Logos from "@/components/landing/Logos";
 import Features from "@/components/landing/Features";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -39,12 +38,11 @@ export default function Home() {
 
   return (
     <main
-      className="relative flex flex-col w-full bg-[var(--surface-sunken)] pt-[64px] transition-opacity duration-300"
+      className="relative flex flex-col w-full bg-[var(--surface-base)] pt-[64px] transition-opacity duration-300"
       style={{ opacity: isReady ? 1 : 0 }}
     >
       <Navbar />
       <Hero />
-      <PixelDivider />
       <Logos />
       <Features />
       <HowItWorks />

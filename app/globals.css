@@ -100,7 +100,7 @@
   --accent: #f5c518;
   --accent-hover: #e0b400;
   --accent-ink: #111113;
-  --accent-text: #f5c518;
+  --accent-text: #a16207;
   --accent-soft: rgba(245, 197, 24, 0.18);
   --accent-line: rgba(245, 197, 24, 0.45);
 
@@ -137,7 +137,7 @@
   html, body { overflow-x: clip; width: 100%; }
   html { scroll-behavior: smooth; }
   body {
-    background-color: var(--surface-sunken);
+    background-color: var(--surface-base);
     color: var(--text-secondary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

@@ -33,7 +33,7 @@ function Typewriter({ lines }: { lines: string[] }) {
   }, [ci, del, li, lines]);
 
   return (
-    <span className="font-sans text-[var(--accent-text)] text-[13px] tracking-[1px]">
+    <span className="font-sans text-[#a16207] text-[13px] tracking-[1px]">
       {lines[li]?.slice(0, ci) ?? ""}
       <span
         className="inline-block w-[2px] h-[13px] bg-[var(--accent)] align-middle ml-px"
@@ -140,13 +140,13 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
       className="relative w-full rounded-2xl overflow-hidden"
       style={{
         border: "1px solid var(--line-default)",
-        boxShadow: "0 20px 60px rgba(17,17,19,0.10)",
+        boxShadow: "var(--elevation-raised)",
         background: "var(--surface-base)",
       }}
     >
       {/* Top bar */}
       <div
-        className="flex items-center justify-between px-4 h-10 border-b"
+        className="flex items-center justify-between px-3 sm:px-4 h-10 border-b"
         style={{ borderColor: "rgba(16,17,19,0.06)", background: "var(--surface-raised)" }}
       >
         <div className="flex items-center gap-2">
@@ -155,7 +155,7 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
           <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div
-          className="flex items-center gap-2 px-3 py-1 rounded-md font-sans text-[10px] text-[var(--text-muted)] tracking-[1px]"
+          className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-md font-sans text-[10px] text-[var(--text-muted)] tracking-[1px]"
           style={{ background: "var(--surface-base)", border: "1px solid var(--line-default)" }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)]" />
@@ -178,17 +178,17 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
       </div>
 
       {/* Body */}
-      <div className="flex" style={{ height: "320px" }}>
+      <div className="flex h-[240px] sm:h-[320px]">
         {/* Layers */}
         <div
-          className="w-[155px] shrink-0 flex flex-col border-r"
+          className="hidden md:flex w-[155px] shrink-0 flex-col border-r"
           style={{
             borderColor: "rgba(16,17,19,0.06)",
             background: "var(--surface-base)",
           }}
         >
           <div
-            className="px-3 py-2 font-sans text-[8px] text-[var(--accent-text)] tracking-[2px] border-b"
+            className="px-3 py-2 font-sans text-[8px] text-[#a16207] tracking-[2px] border-b"
             style={{ borderColor: "rgba(16,17,19,0.06)" }}
           >
             LAYERS
@@ -225,17 +225,13 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
         >
           {/* Frame */}
           <div
-            className="absolute"
+            className="absolute inset-4 sm:inset-6"
             style={{
-              top: 24,
-              left: 24,
-              right: 24,
-              bottom: 24,
               border: "1.5px dashed rgba(245,197,24,0.3)",
               borderRadius: "4px",
             }}
           >
-            <span className="absolute -top-5 left-0 font-sans text-[8px] text-[var(--accent-text)] tracking-[1px]">
+            <span className="absolute -top-4 sm:-top-5 left-0 font-sans text-[8px] text-[#a16207] tracking-[1px]">
               INFOGRAPHIC / HERO
             </span>
             {[
@@ -252,40 +248,37 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
             ))}
 
             {/* Mock infographic content */}
-            <div className="p-4 flex flex-col gap-2.5">
+            <div className="p-3 sm:p-4 flex flex-col gap-2.5">
               {/* Title bar */}
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-sm bg-[var(--accent)]" />
+                <span className="w-2 h-2 rounded-sm shrink-0" style={{ background: "var(--accent)" }} />
                 <div
-                  className="h-2.5 rounded bg-[var(--text-secondary)] opacity-70"
-                  style={{ width: "55%" }}
+                  className="h-2.5 rounded-full"
+                  style={{ width: "55%", background: "var(--accent)" }}
                 />
+                <div className="h-2.5 rounded-full flex-1" style={{ background: "var(--accent-soft)" }} />
               </div>
               {/* Stat cards row */}
               <div className="grid grid-cols-3 gap-1.5 mt-1">
                 {[
-                  ["var(--accent)", "42%"],
-                  ["var(--success)", "8.4k"],
-                  ["var(--info)", "$12k"],
-                ].map(([c, v], i) => (
+                  { value: "42%", color: "var(--accent)", soft: "var(--accent-soft)" },
+                  { value: "8.4k", color: "var(--success)", soft: "var(--success-soft)" },
+                  { value: "$12k", color: "var(--info)", soft: "var(--info-soft)" },
+                ].map((s, i) => (
                   <div
                     key={i}
-                    className="rounded p-1.5 flex flex-col gap-1"
+                    className="rounded-md p-1.5 flex flex-col gap-1"
                     style={{
-                      background: "rgba(16,17,19,0.03)",
-                      border: "1px solid rgba(16,17,19,0.06)",
+                      background: "var(--surface-base)",
+                      border: "1px solid var(--accent-soft)",
                     }}
                   >
-                    <span
-                      className="font-sans text-[9px] font-bold"
-                      style={{ color: c }}
-                    >
-                      {v}
+                    <span className="font-sans text-[9px] font-bold" style={{ color: s.color }}>
+                      {s.value}
                     </span>
-                    <div
-                      className="h-1 rounded-full"
-                      style={{ background: `${c}30`, width: "80%" }}
-                    />
+                    <div className="h-1 rounded-full" style={{ background: s.soft, width: "80%" }}>
+                      <div className="h-full rounded-full" style={{ width: "60%", background: s.color }} />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -297,7 +290,7 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
                     className="flex-1 rounded-sm"
                     style={{
                       height: `${h}%`,
-                      background: i === 7 ? "var(--accent)" : "rgba(245,197,24,0.2)",
+                      background: i === 7 ? "var(--accent)" : "var(--accent-soft)",
                       opacity: mounted ? 1 : 0,
                       transition: `opacity 0.4s ease ${0.4 + i * 0.04}s`,
                     }}
@@ -312,10 +305,7 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
                     className="h-1.5 rounded-full"
                     style={{
                       width: `${w}%`,
-                      background:
-                        i === 0
-                          ? "rgba(16,17,19,0.12)"
-                          : "var(--line-subtle)",
+                      background: i === 0 ? "var(--accent-line)" : "var(--accent-soft)",
                     }}
                   />
                 ))}
@@ -325,21 +315,21 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
 
           {/* Blinking cursor */}
           <div
-            className="absolute bottom-8 right-10 w-[5px] h-[10px] bg-[var(--accent)]"
+            className="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 w-[5px] h-[10px] bg-[var(--accent)]"
             style={{ animation: "blink 1.1s step-end infinite" }}
           />
         </div>
 
         {/* Inspect panel */}
         <div
-          className="w-[145px] shrink-0 flex flex-col border-l"
+          className="hidden md:flex w-[145px] shrink-0 flex-col border-l"
           style={{
             borderColor: "rgba(16,17,19,0.06)",
             background: "var(--surface-base)",
           }}
         >
           <div
-            className="px-3 py-2 font-sans text-[8px] text-[var(--accent-text)] tracking-[2px] border-b"
+            className="px-3 py-2 font-sans text-[8px] text-[#a16207] tracking-[2px] border-b"
             style={{ borderColor: "rgba(16,17,19,0.06)" }}
           >
             INSPECT
@@ -401,10 +391,10 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
 
       {/* Status bar */}
       <div
-        className="flex items-center justify-between px-4 h-8 border-t font-sans text-[8px] text-[var(--text-faint)] tracking-[1px]"
+        className="flex items-center justify-between px-3 sm:px-4 h-8 border-t font-sans text-[8px] text-[var(--text-faint)] tracking-[1px]"
         style={{ borderColor: "rgba(16,17,19,0.06)", background: "var(--surface-base)" }}
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <span className="flex items-center gap-1.5">
             <span
               className="w-1.5 h-1.5 rounded-full bg-[var(--success)]"
@@ -415,9 +405,9 @@ function CanvasMock({ mounted }: { mounted: boolean }) {
           <span>8 LAYERS</span>
           <span>STATS LAYOUT</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="hidden sm:flex items-center gap-4">
           <span>POWERED BY AI</span>
-          <span className="text-[var(--accent-text)] opacity-60">EARLY ACCESS</span>
+          <span className="text-[#a16207] opacity-60">EARLY ACCESS</span>
         </div>
       </div>
 
@@ -431,7 +421,7 @@ export default function Hero() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <section className="relative w-full bg-[var(--surface-sunken)] overflow-hidden">
+    <section className="relative w-full bg-[var(--surface-base)] overflow-hidden">
       <style>{`
         @keyframes blink    { 0%,100%{opacity:1} 50%{opacity:0} }
         @keyframes scan     { 0%{top:-2px} 100%{top:100%} }
@@ -464,13 +454,9 @@ export default function Hero() {
       />
 
       {/* Two-column layout */}
-      <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16 w-full max-w-[1200px] mx-auto px-6 md:px-12 pt-16 pb-10">
+      <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16 w-full max-w-[1200px] mx-auto px-6 md:px-12 pt-20 sm:pt-24 pb-10">
         {/* Left: text */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full lg:w-[480px] shrink-0">
-          <p className="hero-enter-0 font-sans text-[11px] text-[var(--text-muted)] mb-6">
-            Early access open
-          </p>
-
           {/* Headline */}
           <h1
             className="hero-enter-1 font-display text-[var(--text-primary)]"
@@ -485,7 +471,7 @@ export default function Hero() {
             <br />
             <span
               style={{
-                color: "var(--accent-text)",
+                color: "var(--accent)",
               }}
             >
               Get an infographic.

@@ -94,36 +94,6 @@ const legalLinks = [
   },
 ];
 
-const socials = [
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/muhammadtanveerabbas",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/MuhammadTanveerAbbas",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 15 15" fill="currentColor">
-        <path d="M7.5 1A6.5 6.5 0 0 0 1 7.5c0 2.87 1.86 5.3 4.44 6.16.32.06.44-.14.44-.3v-1.05c-1.8.39-2.18-.87-2.18-.87-.3-.75-.72-1-.72-1-.59-.4.04-.4.04-.4.65.05 1 .67 1 .67.58 1 1.52.71 1.9.54.06-.42.23-.71.41-.87-1.44-.16-2.95-.72-2.95-3.2 0-.71.25-1.29.67-1.74-.07-.16-.29-.82.06-1.71 0 0 .55-.18 1.8.67A6.27 6.27 0 0 1 7.5 4.8c.56 0 1.12.07 1.64.22 1.25-.85 1.8-.67 1.8-.67.35.89.13 1.55.06 1.71.42.45.67 1.03.67 1.74 0 2.49-1.52 3.04-2.96 3.2.23.2.44.6.44 1.2v1.78c0 .17.12.37.44.3A6.5 6.5 0 0 0 14 7.5 6.5 6.5 0 0 0 7.5 1z" />
-      </svg>
-    ),
-  },
-  {
-    label: "X",
-    href: "https://x.com/m_tanveerabbas",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-];
-
 const divider = (
   <div
     className="relative z-10 w-full h-px"
@@ -133,7 +103,7 @@ const divider = (
 
 export default function Footer() {
   return (
-    <footer className="relative flex flex-col w-full bg-[var(--surface-sunken)] overflow-hidden">
+    <footer className="relative flex flex-col w-full bg-[var(--surface-base)] overflow-hidden">
       {/* top separator */}
       <div
         className="absolute top-0 inset-x-0 h-px"
@@ -151,9 +121,9 @@ export default function Footer() {
       />
 
       {/* ── ROW 1 : Brand + Nav columns ── */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 gap-y-12 px-6 md:px-10 lg:px-[120px] pt-24 pb-12">
+      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 gap-y-10 px-6 md:px-10 lg:px-[120px] pt-14 sm:pt-24 pb-10">
         {/* Brand */}
-        <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1 lg:pr-8">
+        <div className="flex flex-col gap-4 sm:gap-5 col-span-2 lg:col-span-1 lg:pr-8">
           <div className="flex items-center gap-[10px]">
             <img
               src="/Readlyn.png"
@@ -172,26 +142,14 @@ export default function Footer() {
             visual in seconds.
           </p>
 
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg w-fit"
-            style={{
-              background: "rgba(99,102,241,0.08)",
-              border: "1px solid rgba(99,102,241,0.18)",
-            }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--info)]" />
-            <span className="font-sans text-[10px] text-[var(--info)] tracking-[1.5px] opacity-70">
-              EARLY ACCESS OPEN
-            </span>
-          </div>
         </div>
 
         {/* Product */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4">
           <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Product
           </span>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:gap-3">
             {productLinks.map((link) => (
               <a
                 key={link.label}
@@ -208,11 +166,11 @@ export default function Footer() {
         </div>
 
         {/* Open Source */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4">
           <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Open Source
           </span>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:gap-3">
             {openSourceLinks.map((link) => (
               <a
                 key={link.label}
@@ -231,11 +189,11 @@ export default function Footer() {
         </div>
 
         {/* Legal */}
-        <div className="flex flex-col gap-4">
+        <div className="col-span-2 sm:col-span-1 flex flex-col gap-3 sm:gap-4">
           <span className="font-sans text-[9px] font-semibold text-[var(--text-muted)]">
             Legal
           </span>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:gap-3">
             {legalLinks.map((link) => (
               <Link
                 key={link.label}
@@ -254,33 +212,9 @@ export default function Footer() {
 
       {divider}
 
-      {/* ── ROW 2 : Social icons + tagline ── */}
-      <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-6 md:px-10 lg:px-[120px] py-6">
-        <span className="font-sans text-[11px] text-[var(--text-muted)] tracking-[0.4px]">
-          Follow the build journey
-        </span>
-
-        <div className="flex items-center gap-2">
-          {socials.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={s.label}
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--line-subtle)] bg-[var(--fill-subtle)] text-[var(--text-muted)] hover:border-[var(--line-strong)] hover:text-[var(--text-primary)] hover:bg-[var(--fill-default)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200"
-            >
-              {s.icon}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {divider}
-
-      {/* ── ROW 3 : Copyright bar ── */}
-      <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-6 md:px-10 lg:px-[120px] py-6">
-        <div className="flex items-center gap-4">
+      {/* ── ROW 2 : Copyright bar ── */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center sm:flex-row sm:flex-wrap sm:justify-center lg:justify-between gap-3 px-6 md:px-10 lg:px-[120px] py-5 sm:py-6">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <span className="font-sans text-[10px] text-[var(--text-muted)] tracking-[0.5px]">
             © 2026 Readlyn
           </span>
@@ -290,7 +224,7 @@ export default function Footer() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center gap-4">
           <a
             href="https://muhammadtanveerabbas.vercel.app"
             target="_blank"

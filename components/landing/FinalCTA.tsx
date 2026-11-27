@@ -8,7 +8,7 @@ export default function FinalCTA() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="relative flex flex-col items-center w-full py-32 md:py-40 px-6 text-center overflow-hidden bg-[var(--surface-sunken)]"
+      className="relative flex flex-col items-center w-full py-32 md:py-40 px-6 text-center overflow-hidden bg-[var(--surface-base)]"
     >
       {/* Neutral grid texture */}
       <div
@@ -32,7 +32,7 @@ export default function FinalCTA() {
         From prompt to published.{" "}
         <span
           style={{
-            color: "var(--accent-text)",
+            color: "#a16207",
           }}
         >
           Ship visuals without friction.
