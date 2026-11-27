@@ -8,9 +8,13 @@ export const viewport: Viewport = {
 };
 
 const siteUrl = "https://readlyn.vercel.app";
-const siteTitle = "Readlyn | AI Infographic Generator";
+const siteTitle = "Turn Any Topic Into an Editable Infographic | Readlyn";
+// Keep under ~155 characters so Google does not truncate the search snippet.
 const siteDescription =
-  "Describe any topic and get a data-rich infographic in seconds. Powered by Groq AI with automatic model fallback, 9 layout archetypes, 5 color themes, and a full Fabric.js canvas editor.";
+  "Describe a topic and get a data-rich, editable infographic in seconds. Powered by Groq AI with 9 layouts, 5 themes, and a full canvas editor.";
+// Keep under ~125 characters so social previews show the full text on mobile.
+const ogDescription =
+  "Turn any topic into a data-rich, editable infographic in seconds with AI. Try Readlyn free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Readlyn",
     title: siteTitle,
-    description: siteDescription,
+    description: ogDescription,
     images: [
       {
         url: "/og-image.png",
@@ -49,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: siteDescription,
+    description: ogDescription,
     images: ["/og-image.png"],
   },
   robots: {

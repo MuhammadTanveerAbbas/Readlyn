@@ -101,26 +101,52 @@
             const logo = new Image();
             logo.onload = function() {
                 // Center logo
-                const logoSize = 180;
+                const logoSize = 160;
                 const logoX = (1200 - logoSize) / 2;
-                const logoY = 120;
+                const logoY = 105;
                 ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
-                
+
+                ctx.textAlign = 'center';
+
                 // Title below logo
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 72px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
                 ctx.textBaseline = 'top';
-                ctx.fillText('Readlyn', 600, 330);
-                
+                ctx.fillText('Readlyn', 600, 290);
+
                 // Description below title
                 ctx.fillStyle = '#999999';
                 ctx.font = '28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-                ctx.fillText('Turn prompts into structured editable infographics', 600, 420);
-                
-                // Accent line
+                ctx.fillText('Turn prompts into structured editable infographics', 600, 378);
+
+                // Short accent line above the call to action
                 ctx.fillStyle = '#f5c518';
-                ctx.fillRect(450, 490, 300, 3);
+                ctx.fillRect(540, 440, 120, 3);
+
+                // Call to action button
+                const ctaText = 'Try Readlyn Free';
+                const ctaFont = 'bold 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                ctx.font = ctaFont;
+                const ctaWidth = Math.ceil(ctx.measureText(ctaText).width) + 96;
+                const ctaHeight = 64;
+                const ctaX = (1200 - ctaWidth) / 2;
+                const ctaY = 480;
+                const radius = ctaHeight / 2;
+
+                ctx.fillStyle = '#f5c518';
+                ctx.beginPath();
+                ctx.moveTo(ctaX + radius, ctaY);
+                ctx.arcTo(ctaX + ctaWidth, ctaY, ctaX + ctaWidth, ctaY + ctaHeight, radius);
+                ctx.arcTo(ctaX + ctaWidth, ctaY + ctaHeight, ctaX, ctaY + ctaHeight, radius);
+                ctx.arcTo(ctaX, ctaY + ctaHeight, ctaX, ctaY, radius);
+                ctx.arcTo(ctaX, ctaY, ctaX + ctaWidth, ctaY, radius);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#0b0b0c';
+                ctx.font = ctaFont;
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ctaText, 600, ctaY + ctaHeight / 2 + 1);
             };
             logo.src = '../public/Readlyn.png';
         }
