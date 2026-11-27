@@ -35,6 +35,7 @@ export default function SignupPage() {
   if (isChecking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--surface-sunken)]">
+        <h1 className="sr-only">Create your Readlyn account</h1>
         <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
       </div>
     );

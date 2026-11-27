@@ -41,6 +41,7 @@ function LoginForm() {
   if (isChecking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--surface-sunken)]">
+        <h1 className="sr-only">Sign in to Readlyn</h1>
         <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -228,7 +229,14 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[var(--surface-sunken)]">
+          <h1 className="sr-only">Sign in to Readlyn</h1>
+          <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
+        </div>
+      }
+    >
       <LoginForm />
     </Suspense>
   );
