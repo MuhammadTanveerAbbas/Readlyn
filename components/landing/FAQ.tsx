@@ -91,7 +91,7 @@ export default function FAQ() {
               href="https://github.com/MuhammadTanveerAbbas/Readlyn/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-[11px] text-[#a16207] hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-2 font-sans text-[12px] text-[var(--accent-text)] hover:underline"
             >
               Open an issue
             </a>

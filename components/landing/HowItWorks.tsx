@@ -8,7 +8,7 @@ const steps = [
     title: "Describe your topic",
     description:
       "Type any topic or paste your content. Pick a layout archetype (Steps, Stats, Timeline, etc.) and a color theme.",
-    color: "var(--accent)",
+    color: "var(--accent-text)",
     detail: "Seconds",
   },
   {
@@ -18,7 +18,6 @@ const steps = [
       "Groq returns a validated infographic document with real element positions, streamed live to your canvas.",
     color: "var(--orange)",
     detail: "Streamed live",
-    featured: true,
   },
   {
     number: "03",
@@ -36,71 +35,58 @@ export default function HowItWorks() {
   return (
     <section
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-[120px] md:px-[120px] gap-14 md:gap-[72px]"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-16 px-6 md:py-24 md:px-[80px] lg:px-[120px] gap-10 md:gap-14"
     >
       <div className="flex flex-col gap-4 max-w-[640px]">
-        <span className="font-sans text-[11px] font-semibold text-[#a16207]">
-            How it works
-          </span>
+        <span className="font-sans text-[12px] font-semibold text-[var(--accent-text)]">
+          How it works
+        </span>
         <h2
-          className="font-display font-bold text-[var(--text-primary)] leading-[1.05] whitespace-pre-line"
-          style={{
-            fontSize: "clamp(2rem, 3.5vw, 3rem)",
-            letterSpacing: "-0.03em",
-          }}
+          className="font-display font-bold text-[var(--text-primary)] leading-[1.1]"
+          style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)", letterSpacing: "-0.03em" }}
         >
-          {"Three steps.\nPrompt to export."}
+          Three steps. Prompt to export.
         </h2>
-        <p className="font-sans text-[13px] text-[var(--text-body)] tracking-[0.3px] leading-[1.8]">
+        <p className="font-sans text-[14px] leading-[1.6] text-[var(--text-body)]">
           No design skills needed. Just describe what you want.
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row w-full gap-3 relative">
-        <div className="hidden md:block absolute top-[52px] left-[calc(33.33%+24px)] right-[calc(33.33%+24px)] h-px bg-[var(--line-default)]" />
+      <div className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-4 left-5 top-4 w-px bg-[var(--line-default)] md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute left-6 right-6 top-5 hidden h-px bg-[var(--line-default)] md:block"
+        />
 
-        {steps.map((step, i) => (
-          <div
-            key={i}
-            className={`group relative flex flex-col gap-6 p-8 w-full md:flex-1 rounded-2xl overflow-hidden
-                        border transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500
-                        ${
-                          step.featured
-                            ? "border-[var(--orange)]/25 bg-[var(--surface-base)] shadow-[0_20px_60px_rgba(17,17,19,0.10)]"
-                            : "border-[var(--line-subtle)] bg-[var(--surface-base)] hover:border-[var(--line-default)]"
-                        }`}
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold font-sans z-10 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300 "
-                style={{
-                  border: `1px solid ${step.color}30`,
-                  backgroundColor: `${step.color}12`,
-                  color: step.color,
-                }}
-              >
-                {step.number}
-              </div>
+        {steps.map((step) => (
+          <div key={step.number} className="relative flex gap-5 md:block">
+            <div
+              className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-full)] border bg-[var(--surface-base)] font-sans text-[13px] font-bold"
+              style={{
+                borderColor: `color-mix(in srgb, ${step.color} 40%, transparent)`,
+                color: step.color,
+              }}
+            >
+              {step.number}
+            </div>
+            <div className="flex flex-col gap-3 md:mt-7">
               <span
-                className="font-sans text-[10px]"
-                style={{ color: `${step.color}80` }}
+                className="font-sans text-[12px] font-semibold"
+                style={{ color: step.color }}
               >
                 {step.detail}
               </span>
-            </div>
-
-            <div className="flex flex-col gap-3 z-10">
-              <h3
-                className="font-display font-bold text-[var(--text-primary)] leading-[1.2]"
-                style={{ fontSize: "1.15rem", letterSpacing: "-0.02em" }}
-              >
+              <h3 className="font-display text-[20px] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--text-primary)]">
                 {step.title}
               </h3>
-              <p className="font-sans text-[12px] text-[var(--text-body)] tracking-[0.3px] leading-[1.8]">
+              <p className="font-sans text-[14px] leading-[1.6] text-[var(--text-body)]">
                 {step.description}
               </p>
             </div>
-
           </div>
         ))}
       </div>

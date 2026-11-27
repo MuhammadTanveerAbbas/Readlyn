@@ -1,78 +1,45 @@
 export default function Logos() {
-  return (
-    <section className="flex flex-col items-center w-full bg-[var(--surface-base)] py-14 px-6 md:px-[120px] gap-8">
-      <span className="font-sans text-[11px] text-[var(--text-muted)]">
-        What you get out of the box
-      </span>
+  const specs = [
+    {
+      value: "$0",
+      title: "Free to start",
+      detail:
+        "No credit card and no trial timer. Every feature is open during early access.",
+    },
+    {
+      value: "9",
+      title: "Layouts, 5 themes",
+      detail:
+        "Steps, timeline, compare, funnel and more. Pick a structure, then edit every element on the canvas.",
+    },
+    {
+      value: "4",
+      title: "Ways to export",
+      detail:
+        "PNG, SVG, JSON, or a ZIP with five ready sizes. The source leaves with you.",
+    },
+  ];
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-[900px]">
-        {[
-          {
-            icon: (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 1v14M1 8h14"
-                  stroke="#a16207"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            ),
-            label: "Free to start",
-            detail: "No credit card. No time limit.",
-          },
-          {
-            icon: (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 1L10 6.5H16L11 9.5L13 15L8 12L3 15L5 9.5L0 6.5H6L8 1Z"
-                  stroke="#a16207"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            ),
-            label: "Powered by Groq AI",
-            detail: "Fast structured generation with auto model fallback.",
-          },
-          {
-            icon: (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3 8l3.5 3.5L13 4"
-                  stroke="#a16207"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            ),
-            label: "PNG, SVG, JSON export",
-            detail: "Three formats. No lock-in.",
-          },
-        ].map((item, i) => (
+  return (
+    <section className="w-full border-y border-[var(--line-subtle)] bg-[var(--surface-base)] px-6 md:px-[80px] lg:px-[120px]">
+      <div className="mx-auto grid w-full max-w-[1000px] grid-cols-1 md:grid-cols-3">
+        {specs.map((spec) => (
           <div
-            key={i}
-            className="flex items-start gap-4 rounded-xl border border-[var(--line-subtle)] bg-[var(--fill-subtle)] px-5 py-4"
+            key={spec.title}
+            className="flex flex-col gap-2 border-b border-[var(--line-subtle)] py-8 last:border-b-0 md:border-b-0 md:border-r md:py-12 md:pl-8 md:first:pl-0 md:last:border-r-0"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--accent)]/20 bg-[var(--accent)]/8">
-              {item.icon}
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="font-sans text-[13px] font-semibold text-[var(--text-secondary)]">
-                {item.label}
-              </span>
-              <span className="font-sans text-[11px] text-[var(--text-muted)] tracking-[0.05em]">
-                {item.detail}
-              </span>
-            </div>
+            <span className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-[var(--text-primary)] md:text-[44px]">
+              {spec.value}
+            </span>
+            <span className="font-sans text-[14px] font-semibold text-[var(--text-secondary)]">
+              {spec.title}
+            </span>
+            <p className="font-sans text-[14px] leading-[1.6] text-[var(--text-muted)]">
+              {spec.detail}
+            </p>
           </div>
         ))}
       </div>
-
-      <p className="font-sans text-center text-[11px] tracking-[0.08em] text-[var(--text-muted)]">
-        Currently in early access. Your feedback shapes the roadmap.
-      </p>
     </section>
   );
 }

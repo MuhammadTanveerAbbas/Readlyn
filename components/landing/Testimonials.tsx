@@ -124,7 +124,7 @@ export default function Testimonials() {
               href={card.href}
               target={card.href.startsWith("http") ? "_blank" : undefined}
               rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="mt-auto font-sans text-[11px] hover:underline"
+              className="mt-auto inline-flex min-h-[44px] items-center font-sans text-[12px] hover:underline"
               style={{ color: card.color }}
             >
               {card.cta}

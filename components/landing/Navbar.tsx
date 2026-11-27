@@ -24,6 +24,23 @@ function scrollTo(id: string) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const ctaClass =
+  "min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--accent)] px-5 font-sans text-[13px] font-bold text-[var(--accent-ink)] transition-[color,background-color,transform] duration-200 hover:bg-[var(--accent-hover)] active:scale-[0.98]";
+
+function Bolt() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M9 1L3 9h5.5L7 15l6-8H7.5L9 1z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="0.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -54,54 +71,35 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
-        style={{
-          background: "var(--surface-base)",
-          borderBottom: "1px solid var(--line-subtle)",
-          boxShadow: "0 1px 2px rgba(17,17,19,0.04)",
-        }}
-    >
-      <div className="flex items-center justify-between h-[64px] px-6 md:px-[48px] max-w-[1400px] mx-auto">
-        {/* Logo */}
-        <a href="/" className="flex items-center gap-[10px] shrink-0 group">
-          <div className="relative">
-            <img
-              src="/Readlyn.png"
-              alt="Readlyn"
-              width={32}
-              height={32}
-              className="transition-transform duration-200 object-contain"
-            />
-          </div>
-          <span className="font-sans text-[13px] font-bold text-[var(--text-primary)] tracking-[2.5px]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line-subtle)] bg-[var(--surface-base)]">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="/" className="flex min-h-[44px] shrink-0 items-center gap-2 group">
+          <img
+            src="/Readlyn.png"
+            alt="Readlyn"
+            width={28}
+            height={28}
+            className="h-7 w-7 object-contain"
+          />
+          <span className="font-sans text-[13px] font-bold tracking-[1px] text-[var(--text-primary)]">
             READLYN
           </span>
         </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-[28px]">
+        <nav className="hidden items-center gap-6 md:flex">
           {links.map(({ label, section }) => {
             const isActive = active === section;
             return (
               <button
                 key={label}
+                type="button"
                 onClick={() => scrollTo(section)}
-                className="relative font-sans text-[11px] tracking-[1.5px] transition-colors duration-200 bg-transparent border-none cursor-pointer py-1"
-                style={{ color: isActive ? "var(--accent)" : "var(--text-body)" }}
-                onMouseEnter={(e) => {
-                  if (!isActive)
-                    (e.currentTarget as HTMLButtonElement).style.color = "var(--text-primary)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.color = isActive
-                    ? "var(--accent)"
-                    : "var(--text-body)";
-                }}
+                className="relative flex min-h-[44px] items-center bg-transparent font-sans text-[13px] text-[var(--text-body)] transition-colors duration-200 hover:text-[var(--text-primary)]"
+                style={{ color: isActive ? "var(--accent-text)" : undefined }}
               >
                 {label}
                 <span
-                  className="absolute left-0 -bottom-[2px] h-[1px] bg-[var(--accent)] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
+                  className="absolute bottom-1 left-0 h-px bg-[var(--accent-text)] transition-[width] duration-300"
                   style={{ width: isActive ? "100%" : "0%" }}
                 />
               </button>
@@ -109,28 +107,14 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-[16px]">
-          <a
-            href="/signup"
-            className="relative flex items-center gap-[7px] px-5 py-2 rounded-lg text-[12px] font-bold text-[var(--accent-ink)]
-                       bg-[var(--accent)] hover:bg-[var(--accent-hover)]
-                       transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-200
-                      
-                      
-                       active:scale-[0.98] font-sans tracking-wide"
-          >
-            {/* Spark / bolt icon */}
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M9 1L3 9h5.5L7 15l6-8H7.5L9 1z" fill="currentColor" stroke="currentColor" strokeWidth="0.5" strokeLinejoin="round"/>
-            </svg>
-            Start free
-          </a>
-        </div>
+        <a href="/signup" className={`${ctaClass} hidden md:flex`}>
+          <Bolt />
+          Start free
+        </a>
 
-        {/* Mobile menu button */}
         <button
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--line-default)] bg-[var(--surface-base)] text-[var(--text-primary)] hover:border-[var(--line-strong)] hover:bg-[var(--fill-subtle)] active:scale-[0.98] transition-[color,background-color,border-color,transform] duration-200 cursor-pointer"
+          type="button"
+          className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--line-default)] text-[var(--text-primary)] transition-[color,background-color,border-color,transform] duration-200 hover:border-[var(--line-strong)] hover:bg-[var(--fill-subtle)] active:scale-[0.98] md:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -140,7 +124,7 @@ export default function Navbar() {
             borderColor: menuOpen ? "var(--accent-line)" : "var(--line-default)",
           }}
         >
-          <span className="relative block w-[18px] h-[18px]">
+          <span className="relative block h-[18px] w-[18px]">
             <Menu
               size={18}
               strokeWidth={1.8}
@@ -159,16 +143,15 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile mini sidebar */}
       <div
         id="mobile-menu"
-        className="md:hidden absolute right-0 top-full w-[252px] overflow-hidden transition-[max-height,opacity] duration-300"
-        style={{ maxHeight: menuOpen ? "420px" : "0px", opacity: menuOpen ? 1 : 0 }}
+        className="absolute right-4 top-full w-[260px] overflow-hidden transition-[max-height,opacity] duration-300 sm:right-6 md:hidden"
+        style={{ maxHeight: menuOpen ? "440px" : "0px", opacity: menuOpen ? 1 : 0 }}
       >
-        <nav className="flex flex-col gap-1 p-3 rounded-bl-xl border-l border-b border-[var(--line-default)] bg-[var(--surface-base)] shadow-[var(--elevation-raised)]">
-          <div className="px-2 pb-2 pt-1 mb-2 border-b border-[var(--line-subtle)]">
-            <span className="font-sans text-[10px] font-semibold tracking-[1.5px] text-[var(--text-faint)]">
-              MENU
+        <nav className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--line-default)] bg-[var(--surface-base)] p-2 shadow-[var(--elevation-raised)]">
+          <div className="px-3 pb-2 pt-1">
+            <span className="font-sans text-[11px] font-semibold text-[var(--text-muted)]">
+              Menu
             </span>
           </div>
           {links.map(({ label, section, icon: Icon }) => {
@@ -176,11 +159,12 @@ export default function Navbar() {
             return (
               <button
                 key={label}
+                type="button"
                 onClick={() => {
                   scrollTo(section);
                   setMenuOpen(false);
                 }}
-                className="flex items-center gap-2.5 w-full font-sans text-[12px] tracking-[0.3px] px-3 py-2.5 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[var(--fill-subtle)]"
+                className="flex min-h-[44px] items-center gap-2.5 rounded-[var(--radius-md)] px-3 font-sans text-[13px] transition-colors duration-200 hover:bg-[var(--fill-subtle)]"
                 style={{
                   background: isActive ? "var(--accent-soft)" : "transparent",
                   color: isActive ? "var(--text-primary)" : "var(--text-body)",
@@ -197,14 +181,9 @@ export default function Navbar() {
               </button>
             );
           })}
-          <div className="h-px bg-[var(--line-subtle)] my-2" />
-          <a
-            href="/signup"
-            className="flex items-center justify-center gap-[7px] font-sans text-[12px] font-bold text-[var(--accent-ink)] bg-[var(--accent)] tracking-[0.3px] px-[18px] py-[11px] text-center rounded-lg hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-[color,background-color,transform] duration-200"
-          >
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M9 1L3 9h5.5L7 15l6-8H7.5L9 1z" fill="currentColor" stroke="currentColor" strokeWidth="0.5" strokeLinejoin="round"/>
-            </svg>
+          <div className="my-2 h-px bg-[var(--line-subtle)]" />
+          <a href="/signup" className={`${ctaClass} flex w-full`}>
+            <Bolt />
             Start free
           </a>
         </nav>

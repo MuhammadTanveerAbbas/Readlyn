@@ -13,9 +13,7 @@ const slides = [
       "A headline, supporting copy, and a row of key figures with matched spacing. Pick the Stats layout and the composition arrives ready to edit.",
     accent: "var(--accent)",
     accentHex: "#F5C518",
-    bg: "var(--surface-base)",
-    border: "rgba(245,197,24,0.15)",
-    glow: "rgba(245,197,24,0.08)",
+    text: "var(--accent-text)",
     menuIcon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <line x1="6" y1="20" x2="6" y2="12" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="18" y1="20" x2="18" y2="9" />
@@ -31,9 +29,7 @@ const slides = [
       "Milestones on a single path with dates, labels, and connectors. Change the copy or drag any marker and the rest stays aligned.",
     accent: "var(--orange)",
     accentHex: "#FF6B35",
-    bg: "var(--surface-base)",
-    border: "rgba(255,107,53,0.15)",
-    glow: "rgba(255,107,53,0.08)",
+    text: "var(--orange)",
     menuIcon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /><line x1="12" y1="7" x2="12" y2="10" /><line x1="12" y1="14" x2="12" y2="17" />
@@ -49,9 +45,7 @@ const slides = [
       "Two options side by side with mirrored headings and accent colors. Swap labels, colors, or order without rebuilding the layout.",
     accent: "#16a34a",
     accentHex: "#16A34A",
-    bg: "var(--surface-base)",
-    border: "rgba(74,222,128,0.15)",
-    glow: "rgba(74,222,128,0.08)",
+    text: "var(--success)",
     menuIcon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="16" rx="1.5" />
@@ -82,7 +76,7 @@ function StatsPreview({ accent }: { accent: string }) {
         </div>
         <div className="flex justify-between">
           {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-            <span key={i} className="font-sans text-[8px] text-[var(--text-faint)]">{d}</span>
+            <span key={i} className="font-sans text-[10px] text-[var(--text-faint)]">{d}</span>
           ))}
         </div>
       </div>
@@ -114,8 +108,8 @@ function TimelinePreview({ accent }: { accent: string }) {
             >
               <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: i === 0 ? (accent === "var(--accent)" ? "var(--accent-ink)" : "#ffffff") : accent }} />
             </span>
-            <span className="font-sans text-[9px] tracking-[0.12em]" style={{ color: accent }}>{year}</span>
-            <div className="flex-1 rounded-md px-2.5 py-1.5 font-sans text-[9px] text-[var(--text-body)]" style={{ backgroundColor: "rgba(16,17,19,0.03)", border: "1px solid rgba(16,17,19,0.07)" }}>
+            <span className="font-sans text-[11px] tracking-[0.12em]" style={{ color: accent }}>{year}</span>
+            <div className="flex-1 rounded-md px-2.5 py-1.5 font-sans text-[11px] text-[var(--text-body)]" style={{ backgroundColor: "rgba(16,17,19,0.03)", border: "1px solid rgba(16,17,19,0.07)" }}>
               {label}
             </div>
           </div>
@@ -132,7 +126,7 @@ function ComparePreview({ accent }: { accent: string }) {
       <div className="flex items-center gap-3">
         <div className="flex-1 flex flex-col gap-2">
           <div className="h-7 rounded-md flex items-center px-2.5" style={{ backgroundColor: `${accent}15`, border: `1px solid ${accent}35` }}>
-            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent }}>Before</span>
+            <span className="font-sans text-[11px] font-bold tracking-[0.1em]" style={{ color: accent }}>Before</span>
           </div>
           {[80, 65, 72].map((w, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -141,10 +135,10 @@ function ComparePreview({ accent }: { accent: string }) {
             </div>
           ))}
         </div>
-        <span className="font-sans text-[8px] text-[var(--text-faint)]">vs</span>
+        <span className="font-sans text-[10px] text-[var(--text-faint)]">vs</span>
         <div className="flex-1 flex flex-col gap-2">
           <div className="h-7 rounded-md flex items-center px-2.5" style={{ backgroundColor: accent }}>
-            <span className="font-sans text-[9px] font-bold tracking-[0.1em]" style={{ color: accent === "var(--accent)" ? "var(--accent-ink)" : "#ffffff" }}>After</span>
+            <span className="font-sans text-[11px] font-bold tracking-[0.1em]" style={{ color: accent === "var(--accent)" ? "var(--accent-ink)" : "#ffffff" }}>After</span>
           </div>
           {[88, 74, 60].map((w, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -176,137 +170,84 @@ export default function Showcase() {
     <section
       id="showcase"
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="relative w-full bg-[var(--surface-base)] pt-20 md:pt-[100px] pb-16 md:pb-[100px] overflow-hidden"
+      className="w-full bg-[var(--surface-base)] py-16 px-6 md:py-24 md:px-[80px] lg:px-[120px]"
     >
-      {/* Header */}
-      <div className="flex flex-col gap-10 px-6 md:px-[120px] mb-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="flex flex-col gap-3">
-            <span className="font-sans text-[11px] font-semibold transition-colors duration-300" style={{ color: slide.accent }}>
-                What you can build
-              </span>
-            <h2
-              className="font-display font-bold text-[var(--text-primary)] leading-[1.05]"
-              style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)", letterSpacing: "-0.03em" }}
-            >
-              From prompt to layout.
-            </h2>
-            <p className="font-sans text-[13px] text-[var(--text-body)] tracking-[0.3px] leading-[1.8] max-w-[420px]">
-              Three layouts from the same generator. Every element stays editable.
-            </p>
-          </div>
-
-          {/* Counter */}
-          <div className="hidden sm:flex items-center gap-1.5 shrink-0 mb-1">
-            <span className="font-sans text-[13px] font-bold transition-colors duration-300" style={{ color: slide.accent }}>{slide.idx}</span>
-            <span className="font-sans text-[13px] text-[var(--text-faint)]">/ {slide.total}</span>
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 md:gap-10">
+        <div className="flex flex-col gap-4">
+          <span className="font-sans text-[12px] font-semibold text-[var(--accent-text)]">
+            What you can build
+          </span>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3">
+              <h2
+                className="font-display font-bold text-[var(--text-primary)] leading-[1.1]"
+                style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)", letterSpacing: "-0.03em" }}
+              >
+                From prompt to layout.
+              </h2>
+              <p className="max-w-[460px] font-sans text-[14px] leading-[1.6] text-[var(--text-body)]">
+                Three layouts from the same generator. Every element stays editable.
+              </p>
+            </div>
+            <span className="font-sans text-[13px] tabular-nums text-[var(--text-muted)]">
+              <span className="font-bold text-[var(--text-primary)]">{slide.idx}</span> / {slide.total}
+            </span>
           </div>
         </div>
 
-        {/* ── Tab Menu ── */}
         <div className="flex flex-wrap gap-2">
           {slides.map((s, i) => {
             const isActive = i === active;
             return (
               <button
-                key={i}
+                key={s.tag}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActive(i)}
-                className="group relative flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full border font-sans text-[12px] font-medium tracking-[0.2px] transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300 cursor-pointer"
+                className="flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] border px-4 font-sans text-[13px] font-medium transition-colors"
                 style={{
-                  backgroundColor: isActive ? `${s.accentHex}12` : "var(--surface-base)",
-                  borderColor: "var(--line-default)",
-                  color: isActive ? s.accentHex : "var(--text-muted)",
-                  boxShadow: "none",
+                  borderColor: isActive
+                    ? `color-mix(in srgb, ${s.accentHex} 45%, transparent)`
+                    : "var(--line-default)",
+                  backgroundColor: isActive
+                    ? `color-mix(in srgb, ${s.accentHex} 10%, transparent)`
+                    : "var(--surface-base)",
+                  color: isActive ? s.text : "var(--text-body)",
                 }}
               >
-                {/* icon pill */}
-                <span
-                  className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
-                  style={{
-                    backgroundColor: isActive ? `${s.accentHex}20` : "rgba(16,17,19,0.05)",
-                    color: isActive ? s.accentHex : "rgba(16,17,19,0.3)",
-                  }}
-                >
-                  {s.menuIcon}
-                </span>
+                {s.menuIcon}
                 {s.tag}
               </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Main card */}
-      <div className="px-6 md:px-[120px]">
-        <div
-          className="relative w-full rounded-3xl overflow-hidden transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-500"
-          style={{ border: `1px solid ${slide.border}`, backgroundColor: slide.bg }}
-        >
-          <div className="grid md:grid-cols-[1fr_1.1fr] min-h-[380px] md:min-h-[420px]">
-            {/* Left info */}
-            <div className="flex flex-col justify-between p-8 md:p-10 border-b md:border-b-0 md:border-r border-[var(--line-subtle)]">
-              {/* Top meta */}
-              <div className="flex items-center justify-between">
-                <div
-                  className="inline-flex items-center gap-1.5 h-6 px-3 rounded-full"
-                  style={{ backgroundColor: `${slide.accent}12`, border: `1px solid ${slide.accent}22` }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: slide.accent }} />
-                  <span className="font-sans text-[9px] font-bold" style={{ color: slide.accent }}>
-                    {slide.tag}
-                  </span>
-                </div>
-                <span className="font-sans text-[11px] text-[var(--text-faint)] tracking-[1px]">
-                  <span style={{ color: slide.accent }}>{slide.idx}</span> / {slide.total}
+        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line-default)] bg-[var(--surface-base)]">
+          <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            <div className="flex flex-col gap-6 border-b border-[var(--line-subtle)] p-6 md:border-b-0 md:border-r md:p-8">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: slide.accent }} />
+                <span className="font-sans text-[12px] font-semibold" style={{ color: slide.text }}>
+                  {slide.tag}
                 </span>
               </div>
-
-              {/* Title + desc */}
-              <div className="flex flex-col gap-4 my-8">
+              <div className="flex flex-col gap-3">
                 <h3
-                  className="font-display font-bold text-[var(--text-primary)] leading-[1.1]"
+                  className="font-display font-bold text-[var(--text-primary)] leading-[1.15]"
                   style={{ fontSize: "clamp(1.6rem, 2.5vw, 2.2rem)", letterSpacing: "-0.025em" }}
                 >
                   {slide.title}
                 </h3>
-                <p className="font-sans text-[12px] text-[var(--text-muted)] leading-[1.8] tracking-[0.2px] max-w-[340px]">
+                <p className="max-w-[380px] font-sans text-[14px] leading-[1.6] text-[var(--text-body)]">
                   {slide.description}
                 </p>
               </div>
-
-              {/* Bottom progress dots */}
-              <div className="flex items-center gap-1.5">
-                {slides.map((s, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActive(i)}
-                    className="h-[3px] rounded-full transition-[color,background-color,border-color,opacity,box-shadow,transform] duration-300"
-                    style={{
-                      width: i === active ? 24 : 6,
-                      backgroundColor: i === active ? slide.accent : "var(--surface-overlay)",
-                    }}
-                  />
-                ))}
+              <div className="mt-auto font-sans text-[12px] tabular-nums text-[var(--text-muted)]">
+                <span className="font-bold text-[var(--text-primary)]">{slide.idx}</span> / {slide.total}
               </div>
             </div>
 
-            {/* Right preview */}
-            <div className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-              <div
-                className="absolute inset-0 pointer-events-none opacity-[0.05]"
-                style={{
-                  backgroundImage: "linear-gradient(rgba(16,17,19,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,17,19,1) 1px, transparent 1px)",
-                  backgroundSize: "20px 20px",
-                }}
-              />
-              {/* Live badge */}
-              <div
-                className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: "var(--surface-base)", border: "1px solid var(--line-default)" }}
-              >
-                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: slide.accent }} />
-                <span className="font-sans text-[9px] tracking-[0.15em] text-[var(--text-body)]">Canvas preview</span>
-              </div>
+            <div className="relative min-h-[320px] bg-[var(--surface-sunken)] md:min-h-[420px]">
               <PreviewComponent accent={slide.accent} />
             </div>
           </div>

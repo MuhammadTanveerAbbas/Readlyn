@@ -33,9 +33,9 @@ const features = [
           className="flex items-center gap-2 px-3 py-2 rounded-lg"
           style={{ backgroundColor: "rgba(16,17,19,0.04)", border: "1px solid rgba(16,17,19,0.08)" }}
         >
-          <span className="font-sans text-[10px] text-(--text-muted)">Prompt</span>
+          <span className="font-sans text-[11px] text-(--text-muted)">Prompt</span>
           <div className="flex-1 h-px" style={{ backgroundColor: "rgba(16,17,19,0.06)" }} />
-          <span className="font-sans text-[9px] font-semibold" style={{ color: ACCENT }}>Run</span>
+          <span className="font-sans text-[11px] font-semibold" style={{ color: ACCENT }}>Run</span>
         </div>
         {/* mock progress bars */}
         <div className="flex flex-col gap-1.5">
@@ -156,8 +156,8 @@ const features = [
             className="flex items-center justify-between px-2.5 py-1.5 rounded-lg"
             style={{ backgroundColor: "rgba(16,17,19,0.03)", border: "1px solid rgba(16,17,19,0.07)" }}
           >
-            <span className="font-mono text-[9px]" style={{ color: f.color }}>{f.label}</span>
-            <span className="font-sans text-[8px] text-(--text-faint)">{f.size}</span>
+            <span className="font-mono text-[11px]" style={{ color: f.color }}>{f.label}</span>
+            <span className="font-sans text-[10px] text-(--text-faint)">{f.size}</span>
           </div>
         ))}
       </div>
@@ -193,10 +193,10 @@ const features = [
               border: item.active ? "1px solid rgba(148,163,184,0.25)" : "1px solid rgba(16,17,19,0.05)",
             }}
           >
-            <span className="font-sans text-[9px] truncate" style={{ color: item.active ? SLATE : "var(--text-faint)" }}>
+            <span className="font-sans text-[11px] truncate" style={{ color: item.active ? SLATE : "var(--text-faint)" }}>
               {item.label}
             </span>
-            <span className="font-sans text-[8px] text-(--text-faint) shrink-0 ml-2">{item.time}</span>
+            <span className="font-sans text-[10px] text-(--text-faint) shrink-0 ml-2">{item.time}</span>
           </div>
         ))}
       </div>
@@ -209,7 +209,7 @@ const features = [
 function Badge({ label, color, dim = false }: { label: string; color: string; dim?: boolean }) {
   return (
     <span
-      className="inline-flex items-center px-2 py-0.75 rounded-md font-sans text-[9px] font-semibold tracking-wide"
+      className="inline-flex items-center px-2 py-0.75 rounded-md font-sans text-[11px] font-semibold tracking-wide"
       style={{
         backgroundColor: dim ? "rgba(16,17,19,0.04)" : `${color}14`,
         border: dim ? "1px solid rgba(16,17,19,0.07)" : `1px solid ${color}30`,
@@ -224,29 +224,13 @@ function Badge({ label, color, dim = false }: { label: string; color: string; di
 function KeyBadge({ label, color }: { label: string; color: string }) {
   return (
     <span
-      className="inline-flex items-center justify-center h-6 min-w-6 px-2 rounded-md font-mono text-[9px] font-bold"
+      className="inline-flex items-center justify-center h-6 min-w-6 px-2 rounded-md font-mono text-[11px] font-bold"
       style={{
         backgroundColor: `${color}10`,
         border: `1px solid ${color}28`,
         color,
       }}
     >
-      {label}
-    </span>
-  );
-}
-
-function TagPill({ label, color }: { label: string; color: string }) {
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-0.75 rounded-md font-sans text-[9px] font-semibold"
-      style={{
-        backgroundColor: `${color}12`,
-        border: `1px solid ${color}28`,
-        color,
-      }}
-    >
-      <span className="w-1 h-1 rounded-full" style={{ backgroundColor: color }} />
       {label}
     </span>
   );
@@ -261,111 +245,66 @@ export default function Features() {
     <section
       id="features"
       ref={ref as React.RefObject<HTMLDivElement>}
-      className="flex flex-col w-full bg-[var(--surface-base)] py-20 px-6 md:py-30 md:px-30 gap-14 md:gap-18"
+      className="flex flex-col w-full bg-[var(--surface-base)] py-16 px-6 md:py-24 md:px-[80px] lg:px-[120px] gap-10 md:gap-12"
     >
-      {/* heading */}
-      <div className="flex flex-col gap-4 max-w-150">
-        <span className="font-sans text-[11px] font-semibold text-[#a16207]">
+      <div className="flex flex-col gap-4 max-w-[640px]">
+        <span className="font-sans text-[12px] font-semibold text-[var(--accent-text)]">
           Features
         </span>
         <h2
-          className="font-display font-bold text-(--text-primary) leading-[1.05] whitespace-pre-line"
+          className="font-display font-bold text-(--text-primary) leading-[1.1]"
           style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)", letterSpacing: "-0.03em" }}
         >
-          {"Everything you need.\nNothing you don't."}
+          Everything you need. Nothing you don&apos;t.
         </h2>
-        <p className="font-sans text-[13px] text-(--text-body) tracking-[0.3px] leading-[1.8]">
-          From prompt to exported file AI generation, a full canvas editor, and multiple export formats in one tool.
+        <p className="font-sans text-[14px] leading-[1.6] text-(--text-body)">
+          From prompt to exported file. AI generation, a full canvas editor, and
+          multiple export formats in one tool.
         </p>
       </div>
 
-      {/* bento grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 auto-rows-auto">
-
-        {/* 01 featured, spans 7 cols */}
-        <div
-          className="md:col-span-7 flex flex-col justify-between gap-5 p-6 rounded-xl border border-[rgba(245,197,24,0.22)] bg-(--surface-base)"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-col gap-3 flex-1">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: "rgba(245,197,24,0.1)", border: "1px solid rgba(245,197,24,0.22)", color: ACCENT }}
-                >
-                  {features[0].icon}
-                </div>
-                <span className="font-mono text-[10px] text-(--text-faint) tracking-[2px]">01</span>
-              </div>
-              <h3 className="font-display font-bold text-(--text-primary) leading-[1.2]" style={{ fontSize: "1.2rem", letterSpacing: "-0.025em" }}>
-                {features[0].title}
-              </h3>
-              <p className="font-sans text-[11px] text-(--text-body) leading-[1.75] tracking-[0.2px] max-w-90">
-                {features[0].description}
-              </p>
-            </div>
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="md:col-span-2 flex flex-col gap-6 p-6 md:p-8 rounded-[var(--radius-lg)] border border-[var(--accent-line)] bg-[var(--surface-raised)]">
           <div className="flex flex-col gap-3">
-            {features[0].visual}
-            <TagPill label={features[0].tag} color={features[0].color} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent-text)]">
+              {features[0].icon}
+            </div>
+            <h3 className="font-display text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-(--text-primary)">
+              {features[0].title}
+            </h3>
+            <p className="max-w-[640px] font-sans text-[14px] leading-[1.6] text-(--text-body)">
+              {features[0].description}
+            </p>
           </div>
+          {features[0].visual}
         </div>
 
-        {/* 02 spans 5 cols */}
-        <SmallCard feature={features[1]} className="md:col-span-5" />
-
-        {/* 03 spans 4 cols */}
-        <SmallCard feature={features[2]} className="md:col-span-4" />
-
-        {/* 04 spans 4 cols */}
-        <SmallCard feature={features[3]} className="md:col-span-4" />
-
-        {/* 05 spans 4 cols */}
-        <SmallCard feature={features[4]} className="md:col-span-4" />
-
+        {features.slice(1).map((feature) => (
+          <SmallCard key={feature.title} feature={feature} />
+        ))}
       </div>
     </section>
   );
 }
 
-function SmallCard({ feature, className = "" }: { feature: typeof features[0]; className?: string }) {
+function SmallCard({ feature }: { feature: typeof features[0] }) {
   return (
-    <div
-      className={`${className} flex flex-col justify-between gap-4 p-6 rounded-xl border border-(--line-subtle) bg-(--surface-base)`}
-    >
-      {/* header row */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-3 flex-1 min-w-0">
-          <div className="flex items-center justify-between">
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-              style={{
-                backgroundColor: `${feature.color}10`,
-                border: `1px solid ${feature.color}22`,
-                color: feature.color,
-              }}
-            >
-              {feature.icon}
-            </div>
-            <span className="font-mono text-[10px] text-(--text-faint) tracking-[2px]">{feature.index}</span>
-          </div>
-          <h3
-            className="font-display font-bold text-(--text-primary) leading-[1.2]"
-            style={{ fontSize: "0.95rem", letterSpacing: "-0.02em" }}
-          >
-            {feature.title}
-          </h3>
-          <p className="font-sans text-[11px] text-(--text-muted) tracking-[0.2px] leading-[1.75]">
-            {feature.description}
-          </p>
-        </div>
+    <div className="flex flex-col gap-5 p-6 rounded-[var(--radius-lg)] border border-[var(--line-default)] bg-[var(--surface-base)]">
+      <div
+        className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border"
+        style={{ borderColor: `color-mix(in srgb, ${feature.color} 30%, transparent)`, color: feature.color }}
+      >
+        {feature.icon}
       </div>
-
-      {/* visual + tag */}
-      <div className="flex flex-col gap-3">
-        {feature.visual}
-        <TagPill label={feature.tag} color={feature.color} />
+      <div className="flex flex-col gap-2">
+        <h3 className="font-display text-[20px] font-bold leading-[1.2] tracking-[-0.02em] text-(--text-primary)">
+          {feature.title}
+        </h3>
+        <p className="font-sans text-[13px] leading-[1.6] text-(--text-body)">
+          {feature.description}
+        </p>
       </div>
+      {feature.visual}
     </div>
   );
 }

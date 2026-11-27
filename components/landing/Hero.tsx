@@ -546,10 +546,6 @@ export default function Hero() {
               Log in
             </a>
           </div>
-
-          <p className="hero-enter-4 font-sans text-[11px] text-[var(--text-muted)] mt-3">
-            No credit card required
-          </p>
         </div>
 
         {/* Right: canvas mock */}
