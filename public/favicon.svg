@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Readlyn">
+  <title>Readlyn</title>
+  <style>
+    .bg { fill: #1b1b1f; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #2c2c31; } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <g fill="#f4f4f5">
+    <rect x="18" y="18" width="8" height="30" />
+    <rect x="18" y="18" width="24" height="8" />
+    <rect x="18" y="28" width="18" height="7" />
+    <rect x="30" y="25" width="7" height="10" />
+    <path d="M37 35h8l-6 14h-8z" />
+  </g>
+  <rect x="11" y="11" width="12" height="12" rx="2" fill="#f5c518" />
+  <rect x="41" y="41" width="12" height="12" rx="2" fill="#f5c518" />
+</svg>
